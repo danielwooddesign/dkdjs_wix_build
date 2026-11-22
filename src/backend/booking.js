@@ -7,6 +7,7 @@
  */
 
 import wixData from 'wix-data';
+import { notifyRetainerPaid } from 'backend/notify';
 
 const BOOKINGS = 'Bookings';
 const HOLDS = 'Holds';
@@ -65,9 +66,21 @@ export async function confirmHold(holdId, payment = {}) {
       transactionId: payment.transactionId || hold.transactionId || ''
     }, OPTS);
 
+    let lead = null;
     if (hold.leadId) {
-      const lead = await wixData.get(LEADS, hold.leadId, OPTS);
+      lead = await wixData.get(LEADS, hold.leadId, OPTS);
       if (lead) await wixData.update(LEADS, { ...lead, status: 'booked' }, OPTS);
+    }
+
+    /* Tell the customer. Awaited so it actually runs before this function
+       returns, but in its own try/catch: everything above here has already
+       happened, and a failed email must not report a booking as failed.
+       The booking is the record; the email is a courtesy on top of it. */
+    try {
+      const sent = await notifyRetainerPaid({ ...hold, _id: holdId }, lead, payment);
+      if (!sent.ok) console.warn('[booking] confirmation email not sent:', sent.reason);
+    } catch (err) {
+      console.error('[booking] confirmation email threw', holdId, err);
     }
 
     return { ok: true, bookingId: booking._id };

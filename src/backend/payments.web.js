@@ -17,7 +17,15 @@
  *   - a reported success is recorded with its transaction id and flagged for
  *     Daniel to match against the Wix Payments dashboard.
  * The worst a forged callback achieves is a date marked booked without money,
- * which Daniel will see in the notification and can cancel.
+ * which Daniel catches at reconciliation and can cancel.
+ *
+ * That sentence used to read "which Daniel will see in the notification".
+ * There was no notification — nothing in this build sent one, and a real
+ * retainer was paid on 2026-11-19 without anyone being told. The fallback
+ * now rests on two things that do exist: `paymentVerified` stays false
+ * until the payment is matched against the Wix Payments dashboard, and a
+ * Wix Automation on new Bookings items raises the alert. If either is ever
+ * removed, this paragraph stops being true again.
  */
 
 import { Permissions, webMethod } from 'wix-web-module';

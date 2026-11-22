@@ -353,6 +353,26 @@ h1.sec, h2.sec { font-size:clamp(30px,5vw,50px); color:#fff; margin:16px 0 0; }
   .itkgrid { grid-template-columns:1fr 1fr; }
   .itkchecks { grid-template-columns:1fr 1fr; }
 }
+/* ---------------------------------------------------------------- MUSIC --- */
+.mus { max-width:680px; margin:26px auto 0; }
+.musbox { background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  padding:24px 22px; margin-bottom:14px; }
+.musbox h2 { font-size:18px; color:#fff; margin:0 0 6px; }
+.musbox .why { font-size:15px; line-height:1.6; color:var(--muted); margin:0 0 14px; }
+.mus textarea { width:100%; box-sizing:border-box; background:#000;
+  border:1px solid var(--line); border-radius:3px; color:#fff; font:inherit;
+  font-size:17px; line-height:1.6; padding:13px 14px; min-height:170px;
+  resize:vertical; }
+.mus textarea:focus { outline:0; border-color:var(--cyan); }
+/* Not sticky. It was, and on a short viewport it floated over the notes
+   box underneath it — a save button that hides the field you are typing in
+   is worse than one you have to scroll to. */
+.musbar { background:var(--surface2); border:1px solid var(--line);
+  border-radius:4px; padding:14px 16px; display:flex; gap:14px;
+  align-items:center; flex-wrap:wrap; }
+.musbar .btn { flex:0 0 auto; }
+.mussaved { font-size:15px; color:var(--cyan); }
+.musfail { font-size:15px; color:var(--pink); }
 .agrsnap { white-space:pre-wrap; font-size:16px; line-height:1.65; color:var(--text);
   margin:0; word-break:break-word; }
 .agrlist { margin:4px 0 0; padding:0 0 0 20px; }
@@ -732,6 +752,7 @@ const DEFAULT_PRICING = {
 function pageFromPath() {
   const path = (typeof location !== 'undefined' ? location.pathname : '').toLowerCase();
   if (path.indexOf('check-availability') !== -1) return 'availability';
+  if (path.indexOf('music') !== -1) return 'music';
   if (path.indexOf('intake') !== -1) return 'intake';
   if (path.indexOf('agreement') !== -1) return 'agreement';
   if (path.indexOf('/pay') !== -1) return 'pay';
@@ -1008,7 +1029,7 @@ const DEFAULT_LEGAL = {
 /* === END GENERATED LEGAL DEFAULTS === */
 
 class DkdjsPage extends HTMLElement {
-  static get observedAttributes() { return ['page', 'pricing', 'config', 'content', 'availability', 'submission', 'payment', 'agreement', 'intake']; }
+  static get observedAttributes() { return ['page', 'pricing', 'config', 'content', 'availability', 'submission', 'payment', 'agreement', 'intake', 'music']; }
 
   constructor() {
     super();
@@ -1072,6 +1093,7 @@ class DkdjsPage extends HTMLElement {
       // Repaints in place: a full render would wipe the typed signature.
       if (name === 'agreement')    { this.paintAgreement(parsed); return; }
       if (name === 'intake')       { this.paintIntake(parsed); return; }
+      if (name === 'music')        { this.paintMusic(parsed); return; }
       this.render();
     } catch (err) { /* half-written attribute; the next one wins */ }
   }
@@ -1093,7 +1115,8 @@ class DkdjsPage extends HTMLElement {
       legal: () => this.legal(),
       pay: () => this.pay(),
       agreement: () => this.agreement(),
-      intake: () => this.intake()
+      intake: () => this.intake(),
+      music: () => this.music()
     };
     const wanted = this._page || pageFromPath() || 'packages';
     const build = pages[wanted] || pages.packages;
@@ -1106,6 +1129,7 @@ class DkdjsPage extends HTMLElement {
     if (wanted === 'pay') this.wirePay();
     if (wanted === 'agreement') this.wireAgreement();
     if (wanted === 'intake') this.wireIntake();
+    if (wanted === 'music') this.wireMusic();
   }
 
 
@@ -1635,6 +1659,187 @@ class DkdjsPage extends HTMLElement {
       if (btn.disabled) return;
       btn.disabled = true;
       this.emit('payretainer', {});
+    });
+  }
+
+  /* ================================================================== MUSIC = */
+
+  /**
+   * The music list, reached as /music?hold=<id>.
+   *
+   * A living page, not a form submission: it opens with whatever was saved
+   * last and saves over it. No login — the hold id is the key, the same way
+   * it is for the agreement and the pay page.
+   *
+   * It does not lock. Daniel's decision: the list stays editable to the day
+   * and an Automation tells him when it changes. Nothing here should grow a
+   * cut-off without that being published as a policy first.
+   */
+  music() {
+    const m = this._music;
+    const cfg = this._config || {};
+
+    if (!m) {
+      return `
+        <section><div class="wrap">
+          <div class="eyebrow"><i></i>Your music</div>
+          <h1 class="disp sec">Opening your list&hellip;</h1>
+        </div></section>`;
+    }
+
+    if (!m.ok) {
+      const why = {
+        'missing-hold': 'This link is incomplete. Check the address, or ask us to resend it.',
+        'not-found': 'We could not find this booking. It may have been cancelled.',
+        'cancelled': 'This booking was cancelled. Get in touch and we will sort it out.'
+      }[m.reason] || 'Something went wrong. Nothing has been lost.';
+
+      return `
+        <section><div class="wrap">
+          <div class="paybad">
+            <b>We cannot open this list</b>
+            <p class="body">${esc(why)}</p>
+            ${cfg.phone ? `<p class="paynote" style="text-align:left">Call or text ${esc(cfg.phone)}.</p>` : ''}
+          </div>
+        </div></section>`;
+    }
+
+    const l = m.list || {};
+    const wedding = /wedding/i.test(m.eventType || '');
+
+    return `
+      <section>
+        <div class="wrap" style="text-align:center">
+          <div class="eyebrow pink" style="justify-content:center"><i></i>Your music</div>
+          <h1 class="disp sec">${m.firstName
+            ? `${esc(m.firstName)}, this is your list.`
+            : 'This is your list.'}</h1>
+          <p class="body" style="margin-top:12px">
+            For ${esc(m.eventDate || 'your event')}. Add to it whenever you think of
+            something — it saves over the last version, and you can come back as
+            often as you like.
+          </p>
+        </div>
+
+        <div class="wrap">
+          <div class="mus">
+            <div class="musbox">
+              <h2>Must play</h2>
+              <p class="why">
+                One per line. Artist and title is ideal, but we will find it from
+                whatever you give us. ${wedding
+                  ? 'Put the ones that matter most at the top — the first dance, anything with a story behind it.'
+                  : 'Put the ones that matter most at the top.'}
+              </p>
+              <textarea id="musMust" spellcheck="false"
+                placeholder="Fleetwood Mac — Everywhere&#10;Earth, Wind &amp; Fire — September">${esc(l.mustPlay || '')}</textarea>
+            </div>
+
+            <div class="musbox">
+              <h2>Do not play</h2>
+              <p class="why">
+                Just as useful as the first list, sometimes more. Songs, artists or
+                a whole genre — "no country" is a perfectly good line.
+              </p>
+              <textarea id="musAvoid" spellcheck="false"
+                placeholder="Chicken Dance&#10;Anything by…">${esc(l.doNotPlay || '')}</textarea>
+            </div>
+
+            <div class="musbox">
+              <h2>Anything else</h2>
+              <p class="why">
+                ${wedding
+                  ? 'Announcements, who walks in to what, whether guests can request songs, or anything we should know about the room.'
+                  : 'Announcements, whether guests can request songs, or anything we should know about the room.'}
+              </p>
+              <textarea id="musNotes" spellcheck="false" style="min-height:120px"
+                placeholder="Happy for guests to request, but check with us first.">${esc(l.notes || '')}</textarea>
+            </div>
+
+            <div class="musbar">
+              <button class="btn btn-primary" type="button" id="musSave"
+                ${m.busy ? 'disabled' : ''}>
+                ${m.busy ? 'Saving…' : 'Save'}
+              </button>
+              <span id="musStatus" class="${m.error ? 'musfail' : 'mussaved'}">${
+                m.error
+                  ? esc('That did not save. Your text is still here — try again.')
+                  : (m.savedAt ? `Saved ${esc(this.when(m.savedAt))}` : '')
+              }</span>
+            </div>
+
+            <p class="itkhint" style="text-align:center">
+              Nothing here is final. We work from whatever it says the week of
+              ${esc(m.eventDate || 'your event')}.
+            </p>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  /** "today at 2:14 PM" / "19 November" — in the reader's own timezone. */
+  when(value) {
+    try {
+      const d = new Date(value);
+      const today = new Date();
+      const sameDay = d.toDateString() === today.toDateString();
+      return sameDay
+        ? `today at ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
+        : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    } catch (err) {
+      return '';
+    }
+  }
+
+  /**
+   * Repaint without touching the textareas.
+   *
+   * A full render here would throw away whatever is half-typed, and this is
+   * a page people sit on for ten minutes adding songs. Only the button and
+   * the status line move, unless the whole state changed shape.
+   */
+  paintMusic(data) {
+    const before = this._music;
+    this._music = data;
+
+    const save = this.shadowRoot.getElementById('musSave');
+    if (!save || !before || !before.ok || !data || !data.ok) {
+      this.render();
+      return;
+    }
+
+    save.disabled = Boolean(data.busy);
+    save.textContent = data.busy ? 'Saving…' : 'Save';
+
+    const status = this.shadowRoot.getElementById('musStatus');
+    if (status) {
+      if (data.error) {
+        status.className = 'musfail';
+        status.textContent = 'That did not save. Your text is still here — try again.';
+      } else {
+        status.className = 'mussaved';
+        status.textContent = data.savedAt ? `Saved ${this.when(data.savedAt)}` : '';
+      }
+    }
+  }
+
+  wireMusic() {
+    const sr = this.shadowRoot;
+    const save = sr.getElementById('musSave');
+    if (!save) return;
+
+    const read = (id) => {
+      const el = sr.getElementById(id);
+      return el ? String(el.value || '') : '';
+    };
+
+    save.addEventListener('click', () => {
+      if (save.disabled) return;
+      this.emit('savemusic', {
+        mustPlay: read('musMust'),
+        doNotPlay: read('musAvoid'),
+        notes: read('musNotes')
+      });
     });
   }
 
