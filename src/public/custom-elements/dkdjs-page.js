@@ -1808,6 +1808,23 @@ class DkdjsPage extends HTMLElement {
       return;
     }
 
+    /* A fresher list can arrive after the form is already on screen — a
+       cached page drawn with an old list, then the real one from the server.
+       Fill any box the visitor has not touched; leave alone any box they
+       have typed in. Without this the boxes stay empty over a saved list,
+       and the next Save overwrites it. */
+    const was = before.list || {};
+    const now = data.list || {};
+    [['musMust', 'mustPlay'], ['musAvoid', 'doNotPlay'], ['musNotes', 'notes']]
+      .forEach(([id, key]) => {
+        const box = this.shadowRoot.getElementById(id);
+        if (!box) return;
+        const next = String(now[key] || '');
+        if (box.value === String(was[key] || '') && box.value !== next) {
+          box.value = next;
+        }
+      });
+
     save.disabled = Boolean(data.busy);
     save.textContent = data.busy ? 'Saving…' : 'Save';
 

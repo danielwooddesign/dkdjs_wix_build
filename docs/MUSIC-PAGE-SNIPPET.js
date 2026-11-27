@@ -21,6 +21,7 @@
  */
 
 import wixLocation from 'wix-location';
+import wixWindow from 'wix-window';
 import { SITE } from 'public/content';
 import { getMusicList, saveMusicList } from 'backend/music.web';
 
@@ -36,6 +37,20 @@ $w.onReady(async () => {
     const url = event.detail && event.detail.url;
     if (url) wixLocation.to(url);
   });
+
+  /* Load the list in the browser only. Wix also runs this code on its server
+     and caches the page it builds there — so a list fetched server-side gets
+     frozen into the cached HTML, and a returning couple is shown the list as
+     it was when the cache was made (empty, the first time) instead of what
+     they saved. It also keeps a customer's name and songs out of cached HTML.
+     If the check itself fails, carry on as before rather than show nothing. */
+  let onServer = false;
+  try {
+    onServer = wixWindow.rendering.env === 'backend';
+  } catch (err) {
+    onServer = false;
+  }
+  if (onServer) return;
 
   const holdId = (wixLocation.query && wixLocation.query.hold) || '';
 
