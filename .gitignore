@@ -4,3 +4,9 @@ node_modules/
 .idea/
 .wix/
 jsconfig.json
+
+# Source audio - the published copies live in Wix Media
+DEMO_AUDIO/
+
+# Source audio - the published copies live in Wix Media
+DEMO_AUDIO/

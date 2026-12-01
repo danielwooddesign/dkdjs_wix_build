@@ -26,10 +26,19 @@ const KEY = 'songs';
 
 /** Wix Media URLs for the demo previews, in the order the page lists them. */
 const DEMO_AUDIO = {
-  'Romantic country': '',
-  'Modern hip-hop': '',
-  'Reggae': '',
-  'Swing': ''
+  /* The HTTPS form, not the wix:audio:// URI the Media Manager offers first.
+     These go straight into an <audio src> in the browser, which cannot
+     resolve a wix: URI — the media id in the middle of that URI is the same
+     id as the one in these URLs, so the two forms describe the same file. */
+  'Romantic country': 'https://static.wixstatic.com/mp3/fb34fd_162625ac1799413db4d622cd198dc504.mp3',
+  'Modern hip-hop':   'https://static.wixstatic.com/mp3/fb34fd_c6738981a44f4cbf96b938a817d80ac1.mp3',
+  'Reggae':           'https://static.wixstatic.com/mp3/fb34fd_4a975da65d964c86a54981b0d6d9f032.mp3',
+  'Swing':            'https://static.wixstatic.com/mp3/fb34fd_5dbfe99ff84246879a311f1da200a1e2.mp3'
+
+  /* Not used: Cole-Sadie-Classic-Big-Band
+     (fb34fd_b862479362924c37b065876816c16e9e). An extra take, outside the
+     four the demo pack was written for. Adding it means a fifth slot here
+     and changing "four songs" to "five" in demosH2 and demosLead. */
 };
 
 const IMAGES = {};
