@@ -340,6 +340,34 @@ h1.sec, h2.sec { font-size:clamp(30px,5vw,50px); color:#fff; margin:16px 0 0; }
 .itkrow .btn { flex:1 1 auto; justify-content:center; }
 .itkhint { font-size:14px; line-height:1.6; color:var(--dim); margin:8px 0 0; }
 .itkerr { font-size:15px; color:var(--pink); margin:14px 0 0; }
+.sty { max-width:680px; margin:26px auto 0; }
+.styq { margin:0 0 22px; }
+.styq:last-child { margin-bottom:0; }
+.styq label { display:block; font-size:16px; line-height:1.5; color:#fff;
+  font-weight:600; margin:0 0 5px; }
+.styq .styhint { font-size:14px; line-height:1.6; color:var(--muted); margin:0 0 10px; }
+.styq input, .styq textarea { width:100%; box-sizing:border-box; background:#000;
+  border:1px solid var(--line); border-radius:3px; color:#fff; font:inherit;
+  font-size:17px; line-height:1.6; padding:12px 14px; }
+.styq input { min-height:50px; }
+.styq textarea { min-height:110px; resize:vertical; }
+.styq input:focus, .styq textarea:focus { outline:0; border-color:var(--cyan); }
+.styq.need input, .styq.need textarea { border-color:var(--pink); }
+.stywarn { background:var(--surface2); border:1px solid var(--pink); border-radius:4px;
+  padding:16px 18px; margin:0 0 14px; font-size:15px; line-height:1.6; color:#fff; }
+.styorder { background:var(--surface2); border:1px solid var(--line); border-radius:4px;
+  padding:16px 18px; margin:14px 0 0; font-size:15px; line-height:1.65; color:var(--muted); }
+.styorder b { color:#fff; }
+.stydone { background:var(--surface); border:1px solid var(--cyan); border-radius:4px;
+  padding:26px 24px; margin:26px auto 0; max-width:680px; }
+.stydone h2 { font-size:22px; color:#fff; margin:0 0 10px; }
+.stydone p { font-size:16px; line-height:1.7; color:var(--muted); margin:0 0 12px; }
+.stydone p:last-child { margin-bottom:0; }
+.styro { border-top:1px solid var(--line); padding:16px 0 0; margin:16px 0 0; }
+.styro:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+.styro h3 { font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--dim); font-weight:600; margin:0 0 6px; }
+.styro p { font-size:16px; line-height:1.65; color:#fff; margin:0; white-space:pre-wrap; }
 .itkchk-col { border-top:1px solid var(--line); padding:12px 0; }
 .itkchk-col:first-of-type { border-top:0; }
 .itkchk-col b { display:block; font-size:16px; color:#fff; margin-bottom:5px; }
@@ -603,6 +631,101 @@ const DEFAULT_ABOUT = {
 };
 /* === END GENERATED ABOUT === */
 
+/**
+ * The eighteen questions, in the order they are asked.
+ *
+ * The wording matters more than it looks. "What do you love about each
+ * other" returns "she's my best friend" — true, and impossible to write a
+ * lyric from. "What does the other one do that nobody else would notice"
+ * returns "she hums when she's concentrating", which is already half a line.
+ * So these are kept as they were written and should not be smoothed into
+ * friendlier, vaguer versions.
+ *
+ * `kind` is only about how much room the answer needs on screen. Nothing
+ * here is validated by shape — a date is a text box because "the summer we
+ * both turned thirty" is a better answer than 06/14.
+ */
+const STORY_SECTIONS = [
+  {
+    key: 'basics',
+    title: 'The basics',
+    why: 'Quick ones first.',
+    qs: [
+      { k: 'names', n: 1, kind: 'input', label: 'Your two names, as you would want to hear them sung.' },
+      { k: 'pronounce', n: 2, kind: 'input', label: 'How do you say them?',
+        hint: 'Write it how it sounds &mdash; &ldquo;Kathy, KATH-ee.&rdquo;' },
+      { k: 'metDate', n: 3, kind: 'input', label: 'The date.',
+        hint: 'However you think of it. A year on its own is fine.' },
+      { k: 'metPlace', n: 4, kind: 'input', label: 'Where.' }
+    ]
+  },
+  {
+    key: 'started',
+    title: 'How it started',
+    why: 'Tell these the way you would tell a friend, not the way you would write them down.',
+    qs: [
+      { k: 'howMet', n: 5, kind: 'text',
+        label: 'Where were you when you met, and what was actually going on?',
+        hint: 'Not &ldquo;at a party&rdquo; &mdash; what was the room, what were you doing, who spoke first, what did they say?' },
+      { k: 'firstDate', n: 6, kind: 'text',
+        label: 'Your first date. Where did you go, and what do you actually remember about it?' },
+      { k: 'proposal', n: 7, kind: 'text',
+        label: 'The proposal &mdash; or the moment you knew.',
+        hint: 'Where, what time of day, and did it go to plan?' },
+      { k: 'together', n: 8, kind: 'input', label: 'How long have you been together?' }
+    ]
+  },
+  {
+    key: 'small',
+    title: 'The small stuff',
+    why: 'This is the section that makes it yours. Everything above could be any couple. Nothing below could.',
+    qs: [
+      { k: 'places', n: 9, kind: 'text', label: 'Name three places that belong to the two of you.',
+        hint: 'A road, a bar, a lake, a booth in a particular diner &mdash; anywhere you would both recognise from a single word.' },
+      { k: 'phrase', n: 10, kind: 'text', label: 'Is there something one of you always says?',
+        hint: 'A phrase, a joke, a nickname, a thing you say every single time.' },
+      { k: 'noticed', n: 11, kind: 'text',
+        label: 'What does the other one do that nobody else would notice?',
+        hint: 'If you only answer one question properly, make it this one. It does more work than any other question here.' },
+      { k: 'ridiculous', n: 12, kind: 'text',
+        label: 'What is the most ridiculous thing that has happened to the two of you?' },
+      { k: 'creatures', n: 13, kind: 'text',
+        label: 'Anything with four legs or four wheels that belongs in this song?',
+        hint: 'Dogs, horses, a truck that should not still be running.' }
+    ]
+  },
+  {
+    key: 'sound',
+    title: 'The sound',
+    why: 'You get two versions of the same song, so you get two answers to the first one.',
+    qs: [
+      { k: 'genres', n: 14, kind: 'input', label: 'Two genres. One to walk in to, one to dance to.',
+        hint: 'Country, hip-hop, reggae, swing, pop rock, R&amp;B, acoustic &mdash; or name a song you love and we will work from that.' },
+      { k: 'voice', n: 15, kind: 'input', label: 'Who sings it? A man, a woman, or both.' },
+      { k: 'feel', n: 16, kind: 'input', label: 'How should it feel?',
+        hint: 'Romantic, funny, big, quiet &mdash; or some of each.' },
+      { k: 'moment', n: 17, kind: 'input', label: 'Where in the night does it play?',
+        hint: 'Entrance, first dance, last dance, or somewhere else.' }
+    ]
+  },
+  {
+    key: 'bounds',
+    title: 'Boundaries',
+    why: 'The one question we will not work around.',
+    qs: [
+      { k: 'avoid', n: 18, kind: 'text', label: 'Anything we should not mention?',
+        hint: 'A name, a chapter, somebody who has passed. Tell us and it will not appear anywhere in the song.' }
+    ]
+  }
+];
+
+/** Mirrors REQUIRED and STORY_KEYS in backend/songstory.web.js. */
+const STORY_NEEDED = {
+  names: 'your two names',
+  genres: 'the two genres',
+  story: 'at least one thing that happened &mdash; any question from 5 to 13'
+};
+
 const DEFAULT_PAGE_CONTENT = {
   availability: DEFAULT_AVAILABILITY,
   contact: DEFAULT_CONTACT,
@@ -774,6 +897,10 @@ function pageFromPath() {
   if (path.indexOf('contact') !== -1) return 'contact';
   if (path.indexOf('about') !== -1) return 'about';
   if (path.indexOf('packages') !== -1) return 'packages';
+  /* Order matters: /song-story and /wedding-songs both contain a word that
+     an earlier, looser check would have claimed. */
+  if (path.indexOf('song-story') !== -1) return 'songstory';
+  if (path.indexOf('wedding-song') !== -1) return 'songs';
   if (path.indexOf('wedding') !== -1) return 'weddings';
   if (path.indexOf('song') !== -1) return 'songs';
   if (path.indexOf('venue') !== -1) return 'residency';
@@ -1045,7 +1172,7 @@ const DEFAULT_LEGAL = {
 /* === END GENERATED LEGAL DEFAULTS === */
 
 class DkdjsPage extends HTMLElement {
-  static get observedAttributes() { return ['page', 'pricing', 'config', 'content', 'availability', 'submission', 'payment', 'agreement', 'intake', 'music', 'balance']; }
+  static get observedAttributes() { return ['page', 'pricing', 'config', 'content', 'availability', 'submission', 'payment', 'agreement', 'intake', 'music', 'balance', 'story']; }
 
   constructor() {
     super();
@@ -1110,6 +1237,7 @@ class DkdjsPage extends HTMLElement {
       if (name === 'agreement')    { this.paintAgreement(parsed); return; }
       if (name === 'intake')       { this.paintIntake(parsed); return; }
       if (name === 'music')        { this.paintMusic(parsed); return; }
+      if (name === 'story')        { this.paintStory(parsed); return; }
       if (name === 'balance')      { this._balance = parsed; this.render(); return; }
       this.render();
     } catch (err) { /* half-written attribute; the next one wins */ }
@@ -1135,7 +1263,8 @@ class DkdjsPage extends HTMLElement {
       balance: () => this.balance(),
       agreement: () => this.agreement(),
       intake: () => this.intake(),
-      music: () => this.music()
+      music: () => this.music(),
+      songstory: () => this.songStory()
     };
     const wanted = this._page || pageFromPath() || 'packages';
     const build = pages[wanted] || pages.packages;
@@ -1150,6 +1279,7 @@ class DkdjsPage extends HTMLElement {
     if (wanted === 'agreement') this.wireAgreement();
     if (wanted === 'intake') this.wireIntake();
     if (wanted === 'music') this.wireMusic();
+    if (wanted === 'songstory') this.wireStory();
   }
 
 
@@ -1442,6 +1572,11 @@ class DkdjsPage extends HTMLElement {
           <p class="lead" style="margin:16px auto 24px;max-width:52ch">${esc(c.ctaBody)}</p>
           <button class="btn btn-primary" type="button"
             data-go="${esc(c.ctaHref || '/check-availability')}">${esc(c.ctaLabel || 'Check your date')}</button>
+          ${c.ctaAltLabel && c.ctaAltHref ? `
+            <p style="margin:18px 0 0">
+              <button class="btn btn-ghost" type="button"
+                data-go="${esc(c.ctaAltHref)}">${esc(c.ctaAltLabel)}</button>
+            </p>` : ''}
         </div>
       </section>`;
   }
@@ -1883,6 +2018,269 @@ class DkdjsPage extends HTMLElement {
         notes: read('musNotes')
       });
     });
+  }
+
+  /* ============================================================ SONG STORY = */
+
+  /**
+   * The Song Story questionnaire, reached as /song-story?hold=<id>.
+   *
+   * Three things in here are deliberate:
+   *
+   *   - "Create my Song" is never disabled. A greyed-out button with no
+   *     explanation reads as a broken page; pressing it and being told
+   *     exactly what is still needed reads as a form. So the check happens
+   *     on press, and the missing boxes get outlined.
+   *
+   *   - Once submitted the answers become read-only rather than vanishing.
+   *     People want to see what they sent, and the alternative — an empty
+   *     form with a thank-you over it — looks like the answers were lost.
+   *
+   *   - The price is only shown if the page passed one in. The number lives
+   *     in pricing.js and nowhere else, and a hardcoded "$199" here would go
+   *     stale the first time Daniel changes it.
+   */
+  songStory() {
+    const s = this._story;
+    const cfg = this._config || {};
+
+    if (!s) {
+      return `
+        <section><div class="wrap">
+          <div class="eyebrow"><i></i>Your song</div>
+          <h1 class="disp sec">Opening your story&hellip;</h1>
+        </div></section>`;
+    }
+
+    if (!s.ok) {
+      const why = {
+        'missing-hold': 'This link is incomplete. Check the address, or ask us to resend it.',
+        'not-found': 'We could not find this booking. It may have been cancelled.',
+        'cancelled': 'This booking was cancelled. Get in touch and we will sort it out.',
+        'not-booked': 'These questions open once your date is booked, because the song is added to your balance. Check your date first and we will send you the link.'
+      }[s.reason] || 'Something went wrong. Nothing has been lost.';
+
+      return `
+        <section><div class="wrap">
+          <div class="paybad">
+            <b>${s.reason === 'not-booked' ? 'Not quite yet' : 'We cannot open this page'}</b>
+            <p class="body">${esc(why)}</p>
+            ${s.reason === 'not-booked'
+              ? `<p style="margin-top:18px"><button class="btn btn-primary" type="button"
+                   data-go="/check-availability">Check your date</button></p>`
+              : (cfg.phone ? `<p class="paynote" style="text-align:left">Call or text ${esc(cfg.phone)}.</p>` : '')}
+          </div>
+        </div></section>`;
+    }
+
+    const a = s.answers || {};
+
+    if (s.submitted) {
+      const answered = [];
+      STORY_SECTIONS.forEach((sec) => {
+        sec.qs.forEach((q) => {
+          if (a[q.k] && a[q.k].trim()) {
+            answered.push(`
+              <div class="styro">
+                <h3>${q.n}. ${q.label.replace(/<[^>]+>/g, '')}</h3>
+                <p>${esc(a[q.k])}</p>
+              </div>`);
+          }
+        });
+      });
+
+      return `
+        <section>
+          <div class="wrap" style="text-align:center">
+            <div class="eyebrow pink" style="justify-content:center"><i></i>Your song</div>
+            <h1 class="disp sec">We have got it.</h1>
+          </div>
+
+          <div class="stydone">
+            <h2>Your story is with us</h2>
+            <p>
+              You will normally have the first version back within 24 hours, in
+              both of the sounds you chose.
+            </p>
+            ${cfg.songPrice
+              ? `<p>We will add the $${esc(String(cfg.songPrice))} to your balance &mdash;
+                   there is nothing to pay now.</p>`
+              : `<p>The add-on will be added to your balance &mdash; there is nothing
+                   to pay now.</p>`}
+            <p>
+              Thought of something after the fact, or need a line taken out?
+              ${cfg.phone ? `Call or text ${esc(cfg.phone)}` : 'Get in touch'} and we
+              will change it. Nothing is locked until you have heard it.
+            </p>
+          </div>
+
+          <div class="sty">
+            <div class="musbox">
+              <h2>What you told us</h2>
+              ${answered.join('')}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    const tight = typeof s.daysToEvent === 'number' && s.daysToEvent < 30;
+    const missing = Array.isArray(s.showMissing) ? s.showMissing : [];
+
+    const boxes = STORY_SECTIONS.map((sec) => `
+      <div class="musbox">
+        <h2>${esc(sec.title)}</h2>
+        <p class="why">${sec.why}</p>
+        ${sec.qs.map((q) => {
+          const need = missing.indexOf(q.k) !== -1
+            || (missing.indexOf('story') !== -1 && sec.key === 'small');
+          return `
+            <div class="styq${need ? ' need' : ''}">
+              <label for="sty_${q.k}">${q.n}. ${q.label}</label>
+              ${q.hint ? `<p class="styhint">${q.hint}</p>` : ''}
+              ${q.kind === 'input'
+                ? `<input type="text" id="sty_${q.k}" spellcheck="false"
+                     value="${esc(a[q.k] || '')}">`
+                : `<textarea id="sty_${q.k}" spellcheck="false">${esc(a[q.k] || '')}</textarea>`}
+            </div>`;
+        }).join('')}
+      </div>`).join('');
+
+    return `
+      <section>
+        <div class="wrap" style="text-align:center">
+          <div class="eyebrow pink" style="justify-content:center"><i></i>Your song</div>
+          <h1 class="disp sec">${s.firstName
+            ? `${esc(s.firstName)}, tell us your story.`
+            : 'Tell us your story.'}</h1>
+          <p class="body" style="margin-top:12px">
+            Answer in your own words and do not tidy them up. Rambling is useful;
+            polished is not. The best lines come from the details people almost
+            leave out because they seem too small to matter.
+          </p>
+          <p class="body" style="margin-top:10px">
+            Skip anything you would rather not answer, and come back as often as
+            you like &mdash; nothing is sent until you press Create my Song.
+          </p>
+        </div>
+
+        <div class="sty">
+          ${tight ? `
+            <div class="stywarn">
+              Your date is ${esc(String(s.daysToEvent))} days away. We ask for a
+              month to write, produce and get a song back to you, so please
+              ${cfg.phone ? `call or text ${esc(cfg.phone)}` : 'get in touch'}
+              before you fill this in and we will tell you straight whether we
+              can still do it.
+            </div>` : ''}
+
+          ${boxes}
+
+          <div class="musbar">
+            <button class="btn" type="button" id="stySave" ${s.busy ? 'disabled' : ''}>
+              ${s.busy === 'save' ? 'Saving&hellip;' : 'Save for later'}
+            </button>
+            <button class="btn btn-primary" type="button" id="stySubmit" ${s.busy ? 'disabled' : ''}>
+              ${s.busy === 'submit' ? 'Sending&hellip;' : 'Create my Song'}
+            </button>
+            <span id="styStatus" class="${s.error || missing.length ? 'musfail' : 'mussaved'}">${
+              missing.length
+                ? `Still needed: ${missing.map((k) => STORY_NEEDED[k] || k).join(', ')}`
+                : (s.error
+                    ? 'That did not save. Your answers are still here &mdash; try again.'
+                    : (s.savedAt ? `Saved ${esc(this.when(s.savedAt))}` : ''))
+            }</span>
+          </div>
+
+          <div class="styorder">
+            <b>Create my Song</b> sends your answers and orders the song.
+            ${cfg.songPrice
+              ? `The $${esc(String(cfg.songPrice))} is added to your balance, due with
+                 the rest of it &mdash; nothing is charged today.`
+              : `The add-on is added to your balance, due with the rest of it &mdash;
+                 nothing is charged today.`}
+            You will normally hear back within 24 hours.
+          </div>
+        </div>
+      </section>`;
+  }
+
+  /**
+   * Repaint without touching what is half-typed.
+   *
+   * Same reasoning as paintMusic, and it matters more here: there are
+   * eighteen boxes and people fill them in over a week. A full render on
+   * every save would throw away whatever is in progress. Only the two
+   * buttons and the status line move, unless the page changed shape — which
+   * is what submitting does, so that one does re-render.
+   */
+  paintStory(data) {
+    const before = this._story;
+    this._story = data;
+
+    const save = this.shadowRoot.getElementById('stySave');
+    const shapeChanged = !before || !before.ok || !data || !data.ok
+      || Boolean(before.submitted) !== Boolean(data.submitted);
+
+    // Missing answers outline their own boxes, so that needs a real render.
+    const missingChanged =
+      JSON.stringify((before && before.showMissing) || []) !==
+      JSON.stringify((data && data.showMissing) || []);
+
+    if (!save || shapeChanged || missingChanged) {
+      this.render();
+      return;
+    }
+
+    const submit = this.shadowRoot.getElementById('stySubmit');
+    save.disabled = Boolean(data.busy);
+    save.textContent = data.busy === 'save' ? 'Saving…' : 'Save for later';
+    if (submit) {
+      submit.disabled = Boolean(data.busy);
+      submit.textContent = data.busy === 'submit' ? 'Sending…' : 'Create my Song';
+    }
+
+    const status = this.shadowRoot.getElementById('styStatus');
+    if (status) {
+      if (data.error) {
+        status.className = 'musfail';
+        status.textContent = 'That did not save. Your answers are still here — try again.';
+      } else {
+        status.className = 'mussaved';
+        status.textContent = data.savedAt ? `Saved ${this.when(data.savedAt)}` : '';
+      }
+    }
+  }
+
+  wireStory() {
+    const sr = this.shadowRoot;
+    const save = sr.getElementById('stySave');
+    const submit = sr.getElementById('stySubmit');
+    if (!save && !submit) return;
+
+    const collect = () => {
+      const out = {};
+      STORY_SECTIONS.forEach((sec) => {
+        sec.qs.forEach((q) => {
+          const el = sr.getElementById(`sty_${q.k}`);
+          out[q.k] = el ? String(el.value || '') : '';
+        });
+      });
+      return out;
+    };
+
+    if (save) {
+      save.addEventListener('click', () => {
+        if (save.disabled) return;
+        this.emit('savestory', collect());
+      });
+    }
+
+    if (submit) {
+      submit.addEventListener('click', () => {
+        if (submit.disabled) return;
+        this.emit('submitstory', collect());
+      });
+    }
   }
 
   /* ================================================================= INTAKE = */

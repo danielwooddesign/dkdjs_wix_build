@@ -603,7 +603,14 @@ export const SERVICES = {
     ],
     ctaH2: 'Start with the date.',
     ctaBody: 'Tell us when you are getting married and we will tell you straight '
-           + 'away whether we are free. The song is a conversation after that.'
+           + 'away whether we are free. The song is a conversation after that.',
+
+    /* The second button is for couples who are already booked and arrived
+       here from an email. The date check stays the primary one, because a
+       stranger reading this page cannot use the questionnaire yet — it opens
+       on a booking, and sending them there first would dead-end them. */
+    ctaAltLabel: 'Already booked? Tell us your story',
+    ctaAltHref: '/song-story'
   },
 
   /**

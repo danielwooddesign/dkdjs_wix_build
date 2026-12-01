@@ -27,6 +27,7 @@
  */
 
 import wixLocation from 'wix-location';
+import wixWindow from 'wix-window';
 import { SITE } from 'public/content';
 import { getAgreement } from 'backend/agreements.web';
 
@@ -50,6 +51,21 @@ $w.onReady(async () => {
     const url = event.detail && event.detail.url;
     if (url) wixLocation.to(url);
   });
+
+  /* Fetch in the browser only. Wix also runs this page code on its server and
+     caches the page it builds there, so anything fetched server-side can be
+     frozen into cached HTML — showing a returning visitor the agreement as it
+     stood when the cache was made rather than its signed state, and putting
+     the terms and the signer's name into a cached page at all. Same guard as
+     the music page, where this was worked out first. If the check itself
+     fails, carry on rather than render nothing. */
+  let onServer = false;
+  try {
+    onServer = wixWindow.rendering.env === 'backend';
+  } catch (err) {
+    onServer = false;
+  }
+  if (onServer) return;
 
   const holdId = (wixLocation.query && wixLocation.query.hold) || '';
 
