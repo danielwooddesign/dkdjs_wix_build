@@ -561,7 +561,7 @@ export const SERVICES = {
     ],
     demosEyebrow: 'Hear one',
     demosH2: 'Same couple. Same words. Four songs.',
-    demosLead: 'Ryan and Sara are not real. Their story is invented — and the '
+    demosLead: 'Cole and Sadie are not real. Their story is invented — and the '
              + 'same invented story was turned into four completely different '
              + 'songs, so you can hear what yours could be.',
     demos: [
