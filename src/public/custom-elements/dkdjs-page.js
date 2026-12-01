@@ -354,6 +354,20 @@ h1.sec, h2.sec { font-size:clamp(30px,5vw,50px); color:#fff; margin:16px 0 0; }
   .itkchecks { grid-template-columns:1fr 1fr; }
 }
 /* ---------------------------------------------------------------- MUSIC --- */
+/* ---------------------------------------------------------------- DEMOS --- */
+/* preload="none" on every player is deliberate: six audio files that all
+   start downloading on page load would be most of a megabyte before anyone
+   has pressed anything. */
+.demos { display:grid; grid-template-columns:1fr; gap:14px; margin-top:26px; }
+.demo { background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  padding:18px 18px 16px; }
+.demohead { display:flex; justify-content:space-between; align-items:baseline;
+  gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.demohead b { font-size:17px; color:#fff; }
+.demohead span { font-size:14px; color:var(--dim); }
+.demo audio { width:100%; display:block; }
+.demosoon { font-size:15px; color:var(--dim); margin:0; }
+@media (min-width:768px) { .demos { grid-template-columns:1fr 1fr; } }
 .mus { max-width:680px; margin:26px auto 0; }
 .musbox { background:var(--surface); border:1px solid var(--line); border-radius:4px;
   padding:24px 22px; margin-bottom:14px; }
@@ -755,11 +769,13 @@ function pageFromPath() {
   if (path.indexOf('music') !== -1) return 'music';
   if (path.indexOf('intake') !== -1) return 'intake';
   if (path.indexOf('agreement') !== -1) return 'agreement';
+  if (path.indexOf('balance') !== -1) return 'balance';
   if (path.indexOf('/pay') !== -1) return 'pay';
   if (path.indexOf('contact') !== -1) return 'contact';
   if (path.indexOf('about') !== -1) return 'about';
   if (path.indexOf('packages') !== -1) return 'packages';
   if (path.indexOf('wedding') !== -1) return 'weddings';
+  if (path.indexOf('song') !== -1) return 'songs';
   if (path.indexOf('venue') !== -1) return 'residency';
   if (path.indexOf('karaoke') !== -1) return 'karaoke';
   if (path.indexOf('event') !== -1) return 'events';
@@ -1029,7 +1045,7 @@ const DEFAULT_LEGAL = {
 /* === END GENERATED LEGAL DEFAULTS === */
 
 class DkdjsPage extends HTMLElement {
-  static get observedAttributes() { return ['page', 'pricing', 'config', 'content', 'availability', 'submission', 'payment', 'agreement', 'intake', 'music']; }
+  static get observedAttributes() { return ['page', 'pricing', 'config', 'content', 'availability', 'submission', 'payment', 'agreement', 'intake', 'music', 'balance']; }
 
   constructor() {
     super();
@@ -1094,6 +1110,7 @@ class DkdjsPage extends HTMLElement {
       if (name === 'agreement')    { this.paintAgreement(parsed); return; }
       if (name === 'intake')       { this.paintIntake(parsed); return; }
       if (name === 'music')        { this.paintMusic(parsed); return; }
+      if (name === 'balance')      { this._balance = parsed; this.render(); return; }
       this.render();
     } catch (err) { /* half-written attribute; the next one wins */ }
   }
@@ -1112,8 +1129,10 @@ class DkdjsPage extends HTMLElement {
       events: () => this.service(),
       karaoke: () => this.service(),
       residency: () => this.service(),
+      songs: () => this.service(),
       legal: () => this.legal(),
       pay: () => this.pay(),
+      balance: () => this.balance(),
       agreement: () => this.agreement(),
       intake: () => this.intake(),
       music: () => this.music()
@@ -1127,6 +1146,7 @@ class DkdjsPage extends HTMLElement {
     });
     if (wanted === 'availability') this.wireForm();
     if (wanted === 'pay') this.wirePay();
+    if (wanted === 'balance') this.wireBalance();
     if (wanted === 'agreement') this.wireAgreement();
     if (wanted === 'intake') this.wireIntake();
     if (wanted === 'music') this.wireMusic();
@@ -1377,6 +1397,28 @@ class DkdjsPage extends HTMLElement {
           <div class="hero-actions" style="margin-top:20px">
             <button class="btn btn-ghost" type="button" data-go="/packages">See every package and add-on</button>
           </div>
+        </div>
+      </section>` : ''}
+
+      ${(c.demos || []).length ? `
+      <section>
+        <div class="wrap">
+          <div class="eyebrow pink"><i></i>${esc(c.demosEyebrow || 'Hear it')}</div>
+          <h2 class="disp sec">${esc(c.demosH2 || 'Same couple. Same words.')}</h2>
+          ${c.demosLead ? `<p class="lead" style="margin-top:14px;max-width:62ch">${esc(c.demosLead)}</p>` : ''}
+          <div class="demos">
+            ${c.demos.map((d) => `
+              <div class="demo">
+                <div class="demohead">
+                  <b>${esc(d.genre)}</b>
+                  ${d.moment ? `<span>${esc(d.moment)}</span>` : ''}
+                </div>
+                ${d.src
+                  ? `<audio controls preload="none" src="${esc(d.src)}"></audio>`
+                  : '<p class="demosoon">Coming shortly</p>'}
+              </div>`).join('')}
+          </div>
+          ${c.demosNote ? `<p class="small" style="margin-top:18px;max-width:62ch">${esc(c.demosNote)}</p>` : ''}
         </div>
       </section>` : ''}
 
@@ -1807,23 +1849,6 @@ class DkdjsPage extends HTMLElement {
       this.render();
       return;
     }
-
-    /* A fresher list can arrive after the form is already on screen — a
-       cached page drawn with an old list, then the real one from the server.
-       Fill any box the visitor has not touched; leave alone any box they
-       have typed in. Without this the boxes stay empty over a saved list,
-       and the next Save overwrites it. */
-    const was = before.list || {};
-    const now = data.list || {};
-    [['musMust', 'mustPlay'], ['musAvoid', 'doNotPlay'], ['musNotes', 'notes']]
-      .forEach(([id, key]) => {
-        const box = this.shadowRoot.getElementById(id);
-        if (!box) return;
-        const next = String(now[key] || '');
-        if (box.value === String(was[key] || '') && box.value !== next) {
-          box.value = next;
-        }
-      });
 
     save.disabled = Boolean(data.busy);
     save.textContent = data.busy ? 'Saving…' : 'Save';
@@ -2516,6 +2541,140 @@ class DkdjsPage extends HTMLElement {
 
       if (err) err.textContent = '';
       this.emit('signagreement', { fullName, consent: true });
+    });
+  }
+
+  /* ================================================================ BALANCE = */
+
+  /**
+   * The balance page, reached as /balance?hold=<id>.
+   *
+   * Deliberately its own renderer rather than a second mode inside pay().
+   * That page takes real money and works; adding branches to it to save a
+   * few lines here is not a trade worth making.
+   *
+   * The amount is never computed in the browser. It arrives already worked
+   * out by the backend from the package, the add-ons and whatever has
+   * already been paid.
+   */
+  balance() {
+    const b = this._balance;
+    const cfg = this._config || {};
+
+    if (!b) {
+      return `
+        <section><div class="wrap">
+          <div class="eyebrow"><i></i>Secure payment</div>
+          <h1 class="disp sec">Checking your booking&hellip;</h1>
+        </div></section>`;
+    }
+
+    if (b.done) {
+      return `
+        <section><div class="wrap">
+          <div class="paycard paydone">
+            <div class="tick">&#10003;</div>
+            <h1 class="disp sec" style="font-size:30px">Paid in full.</h1>
+            <p class="body" style="margin-top:14px">
+              That is everything settled for ${esc(b.eventDate || 'your event')}.
+              We will see you there.
+            </p>
+            ${cfg.phone ? `<p class="paynote">Questions? Call or text ${esc(cfg.phone)}.</p>` : ''}
+          </div>
+        </div></section>`;
+    }
+
+    if (!b.ok) {
+      const why = {
+        'missing-hold': 'This link is incomplete. Check the address, or ask us to resend it.',
+        'not-found': 'We could not find this booking. It may have been cancelled.',
+        'cancelled': 'This booking was cancelled. Get in touch and we will sort it out.',
+        /* Not an error on their side — the retainer comes first. */
+        'not-booked': 'This date is not booked yet. The retainer comes first, and we '
+          + 'will have sent you a separate link for that.',
+        'already-paid': 'This is already paid in full. Nothing more to do.',
+        'nothing-owed': 'There is nothing left to pay on this booking.',
+        'no-package': 'We are still finalising your figures. This link will work as '
+          + 'soon as we have.',
+        'no-total': 'This booking is quoted by hand rather than priced online. We '
+          + 'will invoice you directly.',
+        'payment-mismatch': 'Something did not line up with that payment. Nothing has been charged.',
+        'not-paid': 'The payment did not go through. Nothing has been charged.'
+      }[b.reason] || 'Something went wrong. Nothing has been charged.';
+
+      const soft = b.reason === 'already-paid' || b.reason === 'nothing-owed';
+
+      return `
+        <section><div class="wrap">
+          <div class="paybad" ${soft ? 'style="border-left-color:var(--cyan)"' : ''}>
+            <b>${esc(soft ? 'Nothing to pay' : 'We cannot take this payment')}</b>
+            <p class="body">${esc(why)}</p>
+            ${cfg.phone ? `<p class="paynote" style="text-align:left">Call or text ${esc(cfg.phone)}.</p>` : ''}
+          </div>
+        </div></section>`;
+    }
+
+    return `
+      <section>
+        <div class="wrap" style="text-align:center">
+          <div class="eyebrow pink" style="justify-content:center"><i></i>Secure payment</div>
+          <h1 class="disp sec">${b.firstName
+            ? `Last bit, ${esc(b.firstName)}.`
+            : 'The balance.'}</h1>
+        </div>
+
+        <div class="wrap">
+          <div class="paycard">
+            <div class="payrow">
+              <span class="k">Your date</span>
+              <span class="v">${esc(b.eventDate || '')}</span>
+            </div>
+            ${b.packageName ? `
+            <div class="payrow">
+              <span class="k">Booked</span>
+              <span class="v">${esc(b.packageName)}</span>
+            </div>` : ''}
+            <div class="payrow">
+              <span class="k">Total</span>
+              <span class="v">${money(b.total)}</span>
+            </div>
+            ${b.alreadyPaid ? `
+            <div class="payrow">
+              <span class="k">Already paid</span>
+              <span class="v">&minus;${money(b.alreadyPaid)}</span>
+            </div>` : ''}
+            <div class="payrow">
+              <span class="k">Balance</span>
+              <span class="v big">${money(b.amount)}</span>
+            </div>
+
+            <p class="payterms">
+              ${b.dueDate
+                ? (b.overdue
+                    ? `This was due on ${esc(b.dueDate)}. No problem — settle it whenever suits.`
+                    : `Due by ${esc(b.dueDate)}.`)
+                : ''}
+            </p>
+
+            <button class="btn btn-primary paybtn" type="button" id="balBtn"
+              ${b.busy ? 'disabled' : ''}>
+              ${b.busy ? 'Opening secure payment…' : `Pay ${money(b.amount)}`}
+            </button>
+
+            ${b.reason ? `<p class="paynote" style="color:var(--pink)">That payment did not complete. Nothing has been charged.</p>` : ''}
+            ${b.disclosure ? `<p class="paydisclosure">${esc(b.disclosure)}</p>` : ''}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  wireBalance() {
+    const btn = this.shadowRoot.getElementById('balBtn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      this.emit('paybalance', {});
     });
   }
 

@@ -141,7 +141,10 @@ export const EXPECTED = {
     'agreementSignedAt', 'agreementId',
     // the pay flow needs these
     'paymentId', 'paymentAmount', 'lastPaymentStatus', 'transactionId',
-    'paymentVerified'
+    'paymentVerified',
+    // the balance flow
+    'balanceAmount', 'balancePaymentId', 'balanceStatus',
+    'balanceTransactionId', 'balancePaidAt', 'balanceVerified'
   ],
   Agreements: [
     'title', 'holdId', 'leadId', 'eventDate', 'agreementKind', 'packageId',
@@ -258,7 +261,15 @@ const HOLD_FIELDS = [
   ['paymentAmount', 'Payment Amount', 'NUMBER'],
   ['lastPaymentStatus', 'Last Payment Status', 'TEXT'],
   ['transactionId', 'Transaction Id', 'TEXT'],
-  ['paymentVerified', 'Payment Verified', 'BOOLEAN']
+  ['paymentVerified', 'Payment Verified', 'BOOLEAN'],
+  ['balanceAmount', 'Balance Amount', 'NUMBER'],
+  ['balancePaymentId', 'Balance Payment Id', 'TEXT'],
+  ['balanceStatus', 'Balance Status', 'TEXT'],
+  ['balanceTransactionId', 'Balance Transaction Id', 'TEXT'],
+  /* Set this by hand for a balance settled outside the system — an invoice,
+     cash, a transfer. The balance page then correctly says nothing is owed. */
+  ['balancePaidAt', 'Balance Paid At', 'DATETIME'],
+  ['balanceVerified', 'Balance Verified', 'BOOLEAN']
 ];
 
 /**

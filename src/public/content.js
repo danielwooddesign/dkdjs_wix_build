@@ -490,6 +490,123 @@ export const SERVICES = {
   },
 
   /**
+   * Personalised wedding songs.
+   *
+   * Three things this page is not allowed to say, and the reason each:
+   *
+   *   - That the couple OWN the song, or hold exclusive or copyright
+   *     rights in it. Music produced this way sits outside copyright under
+   *     current US Copyright Office policy, so nobody owns the recording —
+   *     not them, not DKDJS. Suno's paid plan grants a commercial-use
+   *     licence, which is a contract with Suno and a different thing.
+   *   - That a human artist performed it.
+   *   - Anything that hides the AI. It is disclosed in the intro, in the
+   *     steps and in the FAQ, in plain words.
+   *
+   * The lyrics are the human part and the honest differentiator: a person
+   * reads their story and writes the words. That is also the only part of
+   * the result that is anybody's authorship.
+   *
+   * eventTypes is deliberately 'wedding-songs' and matches no package. With
+   * 'wedding' the SEO markup helper would fall back to listing the three
+   * wedding tiers, putting prices in the crawlable copy that the visible
+   * page does not show — the cloaking trap the home page already hit once.
+   */
+  songs: {
+    slug: 'wedding-songs',
+    eventTypes: ['wedding-songs'],
+    packages: [],
+    alsoPackages: [],
+    eyebrow: 'Personalised wedding songs',
+    h1: 'Every couple has a song. Almost nobody has their own.',
+    lead: 'A wedding song written from your story and produced in the genre you '
+        + 'choose. Two versions, two sounds — one to walk in to, one to dance to.',
+    intro: [
+      'Picture the introduction. "For the first time as husband and wife" — and '
+        + 'instead of the song four other couples walked in to this summer, the '
+        + 'room hears a track with your names in it, about the night you met and '
+        + 'the day one of you asked.',
+      'We write the words. You tell us how you met, where you went, what you '
+        + 'love about each other, and one of us turns that into lyrics. The music '
+        + 'is produced with AI, which is the only reason a song made for one '
+        + 'couple costs two hundred dollars instead of two thousand. We say that '
+        + 'plainly because you should know what you are buying — and because the '
+        + 'part that makes it yours is the words, written by a person who read '
+        + 'your story.'
+    ],
+    stepsEyebrow: 'How it works',
+    stepsH2: 'Six steps, and you only pay at step five.',
+    steps: [
+      { title: 'Tell us your story',
+        copy: 'A short questionnaire — how you met, the proposal, the things only '
+            + 'the two of you would put in. We need it at least a month before '
+            + 'the wedding.' },
+      { title: 'Choose two sounds',
+        copy: 'Country, hip-hop, reggae, swing and more. Pick two and your story '
+            + 'gets produced twice, in both.' },
+      { title: 'We write the words',
+        copy: 'Your names, your places, your story. Written by one of us, not '
+            + 'generated from a template.' },
+      { title: 'Listen first',
+        copy: 'You get a private link and hear both versions in full, before any '
+            + 'money is involved.' },
+      /* $199 is duplicated from ADDONS 'love-story-songs' in pricing.js.
+         If one changes, change the other. */
+      { title: 'Then decide',
+        copy: 'If you want them, $199 is added to your balance. If you do not, '
+            + 'nothing is charged and we never mention it again.' },
+      { title: 'Your moment',
+        copy: 'We handle the announcement, the timing and the playback, so the '
+            + 'room hears it the way it should be heard.' }
+    ],
+    demosEyebrow: 'Hear one',
+    demosH2: 'Same couple. Same words. Four songs.',
+    demosLead: 'Ryan and Sara are not real. Their story is invented — and the '
+             + 'same invented story was turned into four completely different '
+             + 'songs, so you can hear what yours could be.',
+    demos: [
+      { genre: 'Romantic country', moment: 'First dance', src: '' },
+      { genre: 'Modern hip-hop', moment: 'Grand entrance', src: '' },
+      { genre: 'Reggae', moment: 'Outdoor summer wedding', src: '' },
+      { genre: 'Swing', moment: 'First dance', src: '' }
+    ],
+    demosNote: 'These are demonstrations, produced the same way yours would be. '
+             + 'The lyrics were written by a person; the music is AI-produced.',
+    faqEyebrow: 'Before you ask',
+    faqH2: 'Straight answers.',
+    faq: [
+      { q: 'What if we do not like it?',
+        a: 'Then you do not pay for it. Nothing is charged until you have heard '
+         + 'both versions and told us you want them. That is the whole reason it '
+         + 'works this way round.' },
+      { q: 'Is this AI?',
+        a: 'The music is, yes. The lyrics are written by one of us from what you '
+         + 'tell us about yourselves. We would rather say so than have you work '
+         + 'it out later.' },
+      { q: 'Do we own the song?',
+        a: 'You get the recordings to keep, play and post wherever you like. What '
+         + 'you do not get is a copyright — music produced this way sits outside '
+         + 'copyright, so nobody can claim exclusive ownership of it, us '
+         + 'included. For a wedding keepsake that makes no practical difference, '
+         + 'and we would rather tell you than let you assume otherwise.' },
+      { q: 'Why two versions?',
+        a: 'Because the same story suits a grand entrance and a first dance very '
+         + 'differently. One can be a country ballad and the other a hip-hop '
+         + 'anthem, from the same words.' },
+      { q: 'When do you need everything by?',
+        a: 'The questionnaire at least a month before the wedding. That leaves '
+         + 'time to write it, produce it, and for you to hear it before your '
+         + 'balance is due two weeks out.' },
+      { q: 'Can we get it if we have not booked you?',
+        a: 'No — it is an add-on for couples we are DJing for. The point of it is '
+         + 'the moment at the wedding, not the file.' }
+    ],
+    ctaH2: 'Start with the date.',
+    ctaBody: 'Tell us when you are getting married and we will tell you straight '
+           + 'away whether we are free. The song is a conversation after that.'
+  },
+
+  /**
    * For venues, clubs and dance organisers — written for trade, not couples.
    *
    * Deliberately kept out of the nav. It is an outreach asset: a link to put

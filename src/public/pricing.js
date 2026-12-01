@@ -203,6 +203,17 @@ export const ADDONS = [
   { id: 'corporate-visuals', name: 'Corporate / Branded Visual Package', price: 595, from: true, requires: 'ledBooth' },
   { id: 'venue-content', name: 'Restaurant promotional content updates', price: 150, from: true, recurring: 'month', requires: 'ledBooth' },
 
+  /* Personalised wedding songs. AI-assisted production over human-written
+     lyrics — which is also the honest division: the words are authored, the
+     audio is generated, and only the first of those is anybody's copyright.
+     Nothing here or on the page may claim the couple owns a copyright, holds
+     exclusive rights, or that a human artist performed it.
+
+     Paid on approval, not up front: the couple hear it before they decide,
+     and it joins the balance only if they say yes. That is why there is no
+     refund policy for it — no money changes hands until they have heard it. */
+  { id: 'love-story-songs', name: 'One Love Story, Two Sounds', price: 199 },
+
   /* Not advertised until confirmed — brief §17. */
   { id: 'dancefloor-fx', name: 'Premium dance-floor effects', price: null, quoted: true, requires: 'dancefloorEffects' }
 ];
