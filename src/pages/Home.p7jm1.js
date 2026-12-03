@@ -27,7 +27,10 @@ const CONFIG = {
   phone: SITE.phone,  // single source of truth — edit it in public/content.js
   images: {
     // Wix Media Manager URLs. Uploaded size noted where it differs from the slot.
-    heroDesktop: 'https://static.wixstatic.com/media/fb34fd_db9c339b34dc49f08e24a74e92ae1317~mv2.jpg',   // 2560x1440 — correct
+    /* 1920x1088, 323 KB. Replaced a 2560x1440 at 886 KB — this is the
+       page's LCP element, so its weight is felt before anything else
+       on the page renders. Keep any replacement under ~350 KB. */
+    heroDesktop: 'https://static.wixstatic.com/media/fb34fd_26c2cb83d36849129f9b5708719313fa~mv2.jpg',
     danielKathy: 'https://static.wixstatic.com/media/fb34fd_d5a611bb78cc4b9282cf84b6287fdfdb~mv2.jpg',   // 1122x1402, 4:5
     weddings:    'https://static.wixstatic.com/media/fb34fd_baf18976b82d4e7c9866f5ece489d17a~mv2.jpg',   // 1536x1024
     events:      'https://static.wixstatic.com/media/fb34fd_09636f5792c6457fb028f10170b58116~mv2.jpg',   // 1536x1024 — birthday
