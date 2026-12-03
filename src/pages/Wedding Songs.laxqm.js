@@ -41,6 +41,21 @@ const DEMO_AUDIO = {
      and changing "four songs" to "five" in demosH2 and demosLead. */
 };
 
+/* The 9:16 video beside the intro copy.
+   HTTPS form, not the wix:video:// URI the Media Manager hands you first —
+   a <video> tag in the browser cannot resolve a wix: URI. The id in the
+   middle of that URI is the same id as the one in these URLs.
+   1080p on purpose: the column is 288px wide, which on a 3x phone screen is
+   864 real pixels, so 720p would show softer than the poster frame. Nothing
+   downloads until someone presses play (preload="none").
+   `caption` is optional and currently unset — add a line if you want to say
+   where it was shot. */
+const VIDEO = {
+  src: 'https://video.wixstatic.com/video/fb34fd_3f3e6689db494d119812ea77eb8d57b3/1080p/mp4/file.mp4',
+  poster: 'https://static.wixstatic.com/media/fb34fd_3f3e6689db494d119812ea77eb8d57b3f001.jpg',
+  caption: ''
+};
+
 const IMAGES = {};
 
 $w.onReady(() => {
@@ -51,6 +66,7 @@ $w.onReady(() => {
      place and the file URLs stay in the page that serves them. */
   const content = {
     ...service,
+    video: VIDEO,
     demos: (service.demos || []).map((d) => ({ ...d, src: DEMO_AUDIO[d.genre] || '' }))
   };
 

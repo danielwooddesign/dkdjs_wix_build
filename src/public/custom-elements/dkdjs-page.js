@@ -368,6 +368,26 @@ h1.sec, h2.sec { font-size:clamp(30px,5vw,50px); color:#fff; margin:16px 0 0; }
 .styro h3 { font-size:14px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--dim); font-weight:600; margin:0 0 6px; }
 .styro p { font-size:16px; line-height:1.65; color:#fff; margin:0; white-space:pre-wrap; }
+/* A 9:16 video beside the intro copy. The column is pinned to a fixed width
+   rather than a fraction of the row, because a vertical video given "1fr"
+   grows to half the page and ends up 900px tall on a desktop. 288px wide is
+   512px tall — change the one max-width below to resize it.
+   Below 900px it stacks and goes FIRST, because on a phone the video is the
+   thing worth leading with and the copy reads better after it. */
+.svid { display:grid; gap:26px; margin-top:28px; }
+.svidtext { max-width:66ch; }
+.svidwrap { margin:0; }
+.svidwrap video { display:block; width:100%; max-width:288px; aspect-ratio:9/16;
+  background:#000; border:1px solid var(--line); border-radius:4px; }
+.svidcap { font-size:14px; line-height:1.6; color:var(--dim); margin:10px 0 0; max-width:288px; }
+@media (max-width:899px) {
+  .svidwrap { order:-1; }
+  .svidwrap video, .svidcap { margin-left:auto; margin-right:auto; }
+  .svidcap { text-align:center; }
+}
+@media (min-width:900px) {
+  .svid { grid-template-columns:minmax(0,1fr) 288px; gap:40px; align-items:start; }
+}
 .itkchk-col { border-top:1px solid var(--line); padding:12px 0; }
 .itkchk-col:first-of-type { border-top:0; }
 .itkchk-col b { display:block; font-size:16px; color:#fff; margin-bottom:5px; }
@@ -1478,6 +1498,10 @@ class DkdjsPage extends HTMLElement {
     const addons = (this._pricing && this._pricing.addons) || [];
     const also = (this._pricing && this._pricing.also) || [];
 
+    const introHtml = (c.intro || [])
+      .map((t) => `<p class="body" style="margin-bottom:16px">${esc(t)}</p>`)
+      .join('');
+
     return `
       <section>
         <div class="wrap">
@@ -1486,9 +1510,16 @@ class DkdjsPage extends HTMLElement {
           <p class="lead" style="margin-top:16px;max-width:62ch">${esc(c.lead)}</p>
           ${cfg.images && cfg.images.hero
             ? `<div style="margin-top:32px">${media(cfg, 'hero', esc(c.h1), 'wide')}</div>` : ''}
-          <div style="margin-top:28px;max-width:66ch">
-            ${(c.intro || []).map((t) => `<p class="body" style="margin-bottom:16px">${esc(t)}</p>`).join('')}
-          </div>
+          ${c.video && c.video.src ? `
+            <div class="svid">
+              <div class="svidtext">${introHtml}</div>
+              <figure class="svidwrap">
+                <video controls playsinline preload="none"${c.video.poster
+                  ? ` poster="${esc(c.video.poster)}"` : ''} src="${esc(c.video.src)}"></video>
+                ${c.video.caption ? `<figcaption class="svidcap">${esc(c.video.caption)}</figcaption>` : ''}
+              </figure>
+            </div>`
+          : `<div style="margin-top:28px;max-width:66ch">${introHtml}</div>`}
         </div>
       </section>
 

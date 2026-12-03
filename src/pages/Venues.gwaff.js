@@ -31,6 +31,21 @@ const KEY = 'residency';
 /** Optional hero image. A photo of a real night works harder than a stock bar. */
 const IMAGES = {};
 
+/* The 9:16 video beside the intro copy.
+   HTTPS form, not the wix:video:// URI the Media Manager hands you first —
+   a <video> tag in the browser cannot resolve a wix: URI. The id in the
+   middle of that URI is the same id as the one in these URLs.
+   1080p on purpose: the column is 288px wide, which on a 3x phone screen is
+   864 real pixels, so 720p would show softer than the poster frame. Nothing
+   downloads until someone presses play (preload="none").
+   `caption` is optional and currently unset — add a line if you want to say
+   where it was shot. */
+const VIDEO = {
+  src: 'https://video.wixstatic.com/video/fb34fd_a4d590b48b8a46498890c219f1df2742/1080p/mp4/file.mp4',
+  poster: 'https://static.wixstatic.com/media/fb34fd_a4d590b48b8a46498890c219f1df2742f001.jpg',
+  caption: ''
+};
+
 $w.onReady(() => {
   const el = $w('#dkdjsPage');
 
@@ -38,7 +53,9 @@ $w.onReady(() => {
   el.setAttribute('config', JSON.stringify({
     phone: SITE.phone, email: SITE.email, cities: CITIES, images: IMAGES
   }));
-  el.setAttribute('content', JSON.stringify({ service: SERVICES[KEY] }));
+  el.setAttribute('content', JSON.stringify({
+    service: { ...SERVICES[KEY], video: VIDEO }
+  }));
 
   /* Pricing is explicitly EMPTIED, not just left unset.
      The element seeds this._pricing with DEFAULT_PRICING in its constructor,
