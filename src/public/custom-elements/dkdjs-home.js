@@ -227,11 +227,34 @@ function hasGallery(config) {
   });
 }
 
-function media(config, key, label, extraClass) {
+/**
+ * `eager` exists for exactly one image: the hero.
+ *
+ * Everything here renders inside a shadow DOM that JavaScript builds after
+ * Wix's bundle runs, so the browser's preload scanner — which reads the raw
+ * HTML and starts downloads before any script executes — cannot see these
+ * images at all. On top of that, loading="lazy" tells the browser not to
+ * fetch until layout says the image is near the viewport, which cannot be
+ * known until this element has already rendered.
+ *
+ * For the hero that is three delays stacked on each other, and it is why
+ * cutting the hero from 886 KB to 323 KB moved LCP by less than a second:
+ * the download was never the slow part, the START of the download was.
+ *
+ * So the hero gets loading="eager" and fetchpriority="high", and the page
+ * also carries a <link rel="preload"> for it in Wix's custom head code —
+ * that tag is the only thing that can start the fetch before this script
+ * runs. Lazy stays the default for every other image, which is correct:
+ * they are all below the fold.
+ */
+function media(config, key, label, extraClass, eager) {
   const src = (config.images || {})[key];
   const cls = extraClass ? ` ${extraClass}` : '';
+  const load = eager
+    ? 'loading="eager" fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
   return src
-    ? `<div class="frame${cls}"><img class="photo" src="${esc(src)}" alt="${esc(label)}" loading="lazy"></div>`
+    ? `<div class="frame${cls}"><img class="photo" src="${esc(src)}" alt="${esc(label)}" ${load}></div>`
     : `<div class="ph${cls}">[ ${esc(label)} ]</div>`;
 }
 
@@ -280,18 +303,6 @@ const DEFAULT_CONTENT = {
         "label": "Cities served"
       }
     ]
-  },
-  "video": {
-    "eyebrow": "Meet us",
-    "h2": "This is us, in under a minute.",
-    "caption": "Wedding DJ in Boise & the Treasure Valley — 52 seconds.",
-    "playLabel": "Play the video",
-    "youtubeId": "EMta2r1FEu4",
-    "schemaName": "Wedding DJ in Boise & the Treasure Valley | Daniel & Kathy DJs",
-    "schemaDescription": "Meet DKDJS — Daniel and Kathy, a husband-and-wife DJ and MC team serving Boise, Eagle, Meridian and the Treasure Valley.",
-    "duration": "PT0M52S",
-    "uploadDate": "2026-09-23",
-    "thumbnail": "https://i.ytimg.com/vi/EMta2r1FEu4/maxresdefault.jpg"
   },
   "services": {
     "eyebrow": "What we do",
@@ -455,9 +466,7 @@ const DEFAULT_PRICING = {
         "Officiant microphone",
         "Cocktail-hour music",
         "Two wireless microphones",
-        "Timeline coordination",
-        "Curved LED Video DJ Booth",
-        "Basic personalized visuals"
+        "Timeline coordination"
       ]
     },
     {
@@ -573,7 +582,7 @@ class DkdjsHome extends HTMLElement {
 
       <section class="hero">
         <div class="hero-bg">
-          ${media(cfg, 'heroDesktop', 'HERO PHOTO — 2400×1350, PACKED DANCE FLOOR')}
+          ${media(cfg, 'heroDesktop', 'HERO PHOTO — 1920×1088, PACKED DANCE FLOOR', '', true)}
           <div class="hero-scrim"></div>
         </div>
         <div class="hero-inner wrap">

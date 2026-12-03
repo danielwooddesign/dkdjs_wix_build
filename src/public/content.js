@@ -75,20 +75,14 @@ export const HOME = {
     ]
   },
 
-  video: {
-    eyebrow: 'Meet us',
-    h2: 'This is us, in under a minute.',
-    caption: 'Wedding DJ in Boise & the Treasure Valley \u2014 52 seconds.',
-    playLabel: 'Play the video',
-    youtubeId: 'EMta2r1FEu4',
-    // Kept in step with the video's own YouTube listing.
-    schemaName: 'Wedding DJ in Boise & the Treasure Valley | Daniel & Kathy DJs',
-    schemaDescription: 'Meet DKDJS \u2014 Daniel and Kathy, a husband-and-wife DJ and MC team '
-      + 'serving Boise, Eagle, Meridian and the Treasure Valley.',
-    duration: 'PT0M52S',
-    uploadDate: '2026-09-23',
-    thumbnail: 'https://i.ytimg.com/vi/EMta2r1FEu4/maxresdefault.jpg'
-  },
+
+  /* The home-page film was removed on 3 Dec 2026 at Daniel's request.
+     Nothing else needs changing to take it out: the element renders that
+     section only when `video.youtubeId` exists, and videoSchema() returns
+     null without it, so the VideoObject structured data disappears with the
+     section rather than describing a video that is no longer on the page —
+     which is what Google counts as a structured-data violation.
+     To bring it back, restore this key from git history. */
 
   services: {
     eyebrow: 'What we do',
