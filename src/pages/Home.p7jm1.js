@@ -31,12 +31,14 @@ const CONFIG = {
        page's LCP element, so its weight is felt before anything else
        on the page renders. Keep any replacement under ~350 KB. */
     heroDesktop: 'https://static.wixstatic.com/media/fb34fd_26c2cb83d36849129f9b5708719313fa~mv2.jpg',
-    danielKathy: 'https://static.wixstatic.com/media/fb34fd_d5a611bb78cc4b9282cf84b6287fdfdb~mv2.jpg',   // 1122x1402, 4:5
-    weddings:    'https://static.wixstatic.com/media/fb34fd_baf18976b82d4e7c9866f5ece489d17a~mv2.jpg',   // 1536x1024
-    events:      'https://static.wixstatic.com/media/fb34fd_09636f5792c6457fb028f10170b58116~mv2.jpg',   // 1536x1024 — birthday
-    karaoke:     'https://static.wixstatic.com/media/fb34fd_8eaf4b26647d4720b388263cff46f014~mv2.jpg',   // 2560x1440 — crops to 4:3 for the card
-    'line-dancing': 'https://static.wixstatic.com/media/fb34fd_f3d165569f3f46b2a1e296f6b75bba78~mv2.jpg', // 1536x1024
-    booth:       'https://static.wixstatic.com/media/fb34fd_d5e3102786474aaea0aff602b5cdbf43~mv2.jpg',   // 2400x1350 — exactly the spec
+    danielKathy: 'https://static.wixstatic.com/media/fb34fd_68f5518b47a549438f61efdae4a45c03~mv2.jpg',   // 1000x1250, 4:5 — 136 KB, was 418
+    weddings:    'https://static.wixstatic.com/media/fb34fd_1dff170bd34e4adeb6aa9d2f3c9ef1bc~mv2.jpg',   // 1200x900 — 120 KB, was 378
+    events:      'https://static.wixstatic.com/media/fb34fd_8bd8cfce9e60459881007cc8c242425d~mv2.jpg',   // 1200x900 — birthday, 120 KB, was 505
+    karaoke:     'https://static.wixstatic.com/media/fb34fd_1acaf356cdde4dca810365cd0f16b818~mv2.jpg',   // 1200x900 — 99 KB, was 1109
+    'line-dancing': 'https://static.wixstatic.com/media/fb34fd_50dccf37a127469db01f1939f09ef657~mv2.jpg', // 1200x900 — 116 KB, was 416
+    /* STILL THE ORIGINAL. 2400x1350, 397 KB — the only home image not yet
+   reduced. A 1600x900 at ~200 KB would halve it. */
+    booth:       'https://static.wixstatic.com/media/fb34fd_d5e3102786474aaea0aff602b5cdbf43~mv2.jpg',
     // Spare, not placed: fb34fd_1a51697befa64989b95e679165ab0538 (lounge, 1536x1024)
     gallery1: '', gallery2: '', gallery3: '',
     gallery4: '', gallery5: '', gallery6: ''   // 1600x1200 each
