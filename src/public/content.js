@@ -84,6 +84,36 @@ export const HOME = {
      which is what Google counts as a structured-data violation.
      To bring it back, restore this key from git history. */
 
+  /* Two blog posts linked from the home page.
+     These replace Wix's blog post-list widget, which pulled a 175 KB React
+     bundle — the heaviest single script on the page — to render two cards.
+     The SEO value of featuring them is in the internal links existing, not
+     in the widget rendering them, so plain links do the same job for free.
+
+     The two chosen are the best-performing posts in Search Console as of
+     3 Dec 2026: the timing guide averages position 7.7 and the cost guide
+     has more impressions than any other post. They are also the two
+     questions every couple asks first. Change the list here and the home
+     page follows. */
+  posts: {
+    eyebrow: 'Worth reading first',
+    h2: 'The two questions everyone asks.',
+    items: [
+      {
+        title: 'When to book your DJ',
+        blurb: 'Nine to twelve months for a Saturday in peak season. Why the '
+             + 'timing works that way, and what to do if you are already later.',
+        href: '/post/when-to-book-a-wedding-dj-in-idaho--timing-guide'
+      },
+      {
+        title: 'What a wedding DJ costs in Boise',
+        blurb: 'The honest answer is $400 to $2,500 \u2014 which is no help when '
+             + 'you are building a budget. Here is what the number is made of.',
+        href: '/post/what-a-wedding-dj-costs-in-boise-idaho'
+      }
+    ],
+    cta: 'Read everything'
+  },
   services: {
     eyebrow: 'What we do',
     h2: 'Four kinds of night.',

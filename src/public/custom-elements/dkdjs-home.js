@@ -58,6 +58,19 @@ img.photo { width:100%; height:100%; object-fit:cover; display:block; }
 .btn-ghost:hover { border-color:var(--cyan); color:var(--cyan); }
 .btn-cyan { background:var(--cyan); color:#06131A; }
 
+/* POSTS — two links to the blog, not Wix's post-list widget.
+   The widget cost 175 KB of React to render two cards. These are anchors. */
+.posts { display:grid; gap:14px; margin-top:28px; }
+.post { display:block; background:var(--surface); border:1px solid var(--line);
+  border-radius:4px; padding:22px 22px; text-decoration:none; color:inherit;
+  transition:border-color .15s ease, background .15s ease; }
+.post:hover, .post:focus-visible { border-color:var(--cyan); background:var(--surface2); }
+.post b { display:block; font-size:19px; color:#fff; margin:0 0 7px; line-height:1.3; }
+.post p { font-size:16px; line-height:1.6; color:var(--muted); margin:0; }
+.post .more { display:inline-block; margin-top:12px; font-size:14px;
+  letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--cyan); }
+@media (min-width:768px) { .posts { grid-template-columns:repeat(2,1fr); } }
+
 /* HERO */
 .hero { position:relative; padding:0; min-height:620px; display:flex; align-items:flex-end; }
 .hero-bg { position:absolute; inset:0; }
@@ -227,34 +240,11 @@ function hasGallery(config) {
   });
 }
 
-/**
- * `eager` exists for exactly one image: the hero.
- *
- * Everything here renders inside a shadow DOM that JavaScript builds after
- * Wix's bundle runs, so the browser's preload scanner — which reads the raw
- * HTML and starts downloads before any script executes — cannot see these
- * images at all. On top of that, loading="lazy" tells the browser not to
- * fetch until layout says the image is near the viewport, which cannot be
- * known until this element has already rendered.
- *
- * For the hero that is three delays stacked on each other, and it is why
- * cutting the hero from 886 KB to 323 KB moved LCP by less than a second:
- * the download was never the slow part, the START of the download was.
- *
- * So the hero gets loading="eager" and fetchpriority="high", and the page
- * also carries a <link rel="preload"> for it in Wix's custom head code —
- * that tag is the only thing that can start the fetch before this script
- * runs. Lazy stays the default for every other image, which is correct:
- * they are all below the fold.
- */
-function media(config, key, label, extraClass, eager) {
+function media(config, key, label, extraClass) {
   const src = (config.images || {})[key];
   const cls = extraClass ? ` ${extraClass}` : '';
-  const load = eager
-    ? 'loading="eager" fetchpriority="high" decoding="async"'
-    : 'loading="lazy" decoding="async"';
   return src
-    ? `<div class="frame${cls}"><img class="photo" src="${esc(src)}" alt="${esc(label)}" ${load}></div>`
+    ? `<div class="frame${cls}"><img class="photo" src="${esc(src)}" alt="${esc(label)}" loading="lazy"></div>`
     : `<div class="ph${cls}">[ ${esc(label)} ]</div>`;
 }
 
@@ -303,6 +293,23 @@ const DEFAULT_CONTENT = {
         "label": "Cities served"
       }
     ]
+  },
+  "posts": {
+    "eyebrow": "Worth reading first",
+    "h2": "The two questions everyone asks.",
+    "items": [
+      {
+        "title": "When to book your DJ",
+        "blurb": "Nine to twelve months for a Saturday in peak season. Why the timing works that way, and what to do if you are already later.",
+        "href": "/post/when-to-book-a-wedding-dj-in-idaho--timing-guide"
+      },
+      {
+        "title": "What a wedding DJ costs in Boise",
+        "blurb": "The honest answer is $400 to $2,500 — which is no help when you are building a budget. Here is what the number is made of.",
+        "href": "/post/what-a-wedding-dj-costs-in-boise-idaho"
+      }
+    ],
+    "cta": "Read everything"
   },
   "services": {
     "eyebrow": "What we do",
@@ -582,7 +589,7 @@ class DkdjsHome extends HTMLElement {
 
       <section class="hero">
         <div class="hero-bg">
-          ${media(cfg, 'heroDesktop', 'HERO PHOTO — 1920×1088, PACKED DANCE FLOOR', '', true)}
+          ${media(cfg, 'heroDesktop', 'HERO PHOTO — 2400×1350, PACKED DANCE FLOOR')}
           <div class="hero-scrim"></div>
         </div>
         <div class="hero-inner wrap">
@@ -719,6 +726,26 @@ class DkdjsHome extends HTMLElement {
             ${[1, 2, 3, 4, 5, 6].map((n) => media(cfg, 'gallery' + n, 'GALLERY ' + n + ' — 1600×1200')).join('')}
           </div>
           <div class="hero-actions"><button class="btn btn-ghost" type="button" data-go="/gallery">${esc(c.gallery.cta)}</button></div>
+        </div>
+      </section>` : ''}
+
+      ${c.posts && (c.posts.items || []).length ? `
+      <section>
+        <div class="wrap">
+          <div class="eyebrow"><i></i>${esc(c.posts.eyebrow)}</div>
+          <h2 class="disp sec">${esc(c.posts.h2)}</h2>
+          <div class="posts">
+            ${c.posts.items.map((post) => `
+              <a class="post" href="${esc(post.href)}">
+                <b>${esc(post.title)}</b>
+                <p>${esc(post.blurb)}</p>
+                <span class="more">Read it</span>
+              </a>`).join('')}
+          </div>
+          ${c.posts.cta ? `
+            <div class="hero-actions">
+              <button class="btn btn-ghost" type="button" data-go="/blog">${esc(c.posts.cta)}</button>
+            </div>` : ''}
         </div>
       </section>` : ''}
 
