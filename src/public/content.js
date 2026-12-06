@@ -87,14 +87,12 @@ export const HOME = {
   /* Two blog posts linked from the home page.
      These replace Wix's blog post-list widget, which pulled a 175 KB React
      bundle — the heaviest single script on the page — to render two cards.
-     The SEO value of featuring them is in the internal links existing, not
-     in the widget rendering them, so plain links do the same job for free.
+     The SEO value is in the internal links existing, not in the widget
+     rendering them, so plain anchors do the same job for free.
 
-     The two chosen are the best-performing posts in Search Console as of
-     3 Dec 2026: the timing guide averages position 7.7 and the cost guide
-     has more impressions than any other post. They are also the two
-     questions every couple asks first. Change the list here and the home
-     page follows. */
+     Search Console lists the timing guide under two URLs because its slug
+     changed; the old one 301s to this canonical, so read those figures as
+     one post. Link the canonical, never the redirect. */
   posts: {
     eyebrow: 'Worth reading first',
     h2: 'The two questions everyone asks.',
@@ -103,7 +101,7 @@ export const HOME = {
         title: 'When to book your DJ',
         blurb: 'Nine to twelve months for a Saturday in peak season. Why the '
              + 'timing works that way, and what to do if you are already later.',
-        href: '/post/when-to-book-a-wedding-dj-in-idaho--timing-guide'
+        href: '/post/when-to-book-wedding-dj-treasure-valley'
       },
       {
         title: 'What a wedding DJ costs in Boise',
@@ -114,6 +112,7 @@ export const HOME = {
     ],
     cta: 'Read everything'
   },
+
   services: {
     eyebrow: 'What we do',
     h2: 'Four kinds of night.',
@@ -490,7 +489,14 @@ export const SERVICES = {
       { title: 'A host, not a jukebox',
         copy: 'One of us runs the rotation and works the room. The other stays on sound.' },
       { title: 'A real catalogue',
-        copy: 'Broad enough that nobody spends ten minutes scrolling and then gives up.' },
+        copy: 'Tens of thousands of tracks from established karaoke publishers, kept '
+            + 'up to date — not a folder of files bought once and never added to.' },
+      { title: 'Any key you like',
+        copy: 'If a song sits too high, we drop it on the spot. Nobody has to give up '
+            + 'on a song because the original is out of their range.' },
+      { title: 'It runs without the venue wifi',
+        copy: 'Barns, back rooms and gardens around the Valley have unreliable '
+            + 'internet. Ours does not need any.' },
       { title: 'Music between singers',
         copy: 'The room never goes silent between songs, which is where karaoke nights die.' },
       { title: 'Part of a bigger night',
@@ -507,7 +513,14 @@ export const SERVICES = {
       { q: 'Do you run karaoke at restaurants and bars?',
         a: 'Yes. Recurring venue nights are priced separately — ask us about a residency.' },
       { q: 'Can people queue songs from their phones?',
-        a: 'Ask us — how requests are handled depends on the venue and the night.' }
+        a: 'Yes. Singers pick their song on their own phone and it drops into the '
+         + 'queue — no app to download and no account to create. If you would '
+         + 'rather keep a paper list on a night where that suits the room better, '
+         + 'we will do that instead.' },
+      { q: 'What if the song is too high for me?',
+        a: 'Tell us and we will change the key while you are standing there. It is '
+         + 'the single most common reason someone sits down halfway through, and it '
+         + 'takes us two seconds to fix.' }
     ],
     ctaH2: 'Pick a night.',
     ctaBody: 'Tell us the date and the room and we will tell you what it needs.'

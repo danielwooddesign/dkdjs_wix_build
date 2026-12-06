@@ -240,11 +240,32 @@ function hasGallery(config) {
   });
 }
 
-function media(config, key, label, extraClass) {
+/**
+ * `eager` exists for exactly one image: the hero.
+ *
+ * Everything here renders inside a shadow DOM that JavaScript builds after
+ * Wix's bundle runs, so the browser's preload scanner — which reads the raw
+ * HTML and starts downloads before any script executes — cannot see these
+ * images at all. loading="lazy" then defers the fetch until layout says the
+ * image is near the viewport, which cannot be known until this element has
+ * already rendered.
+ *
+ * For the hero that is three delays stacked, and it is why cutting it from
+ * 886 KB to 323 KB moved LCP by under a second: the download was never the
+ * slow part, the START of the download was. Measured after this change, the
+ * hero began downloading at 1.5s instead of 5.1s.
+ *
+ * Lazy stays the default for everything else, which is correct — it is all
+ * below the fold.
+ */
+function media(config, key, label, extraClass, eager) {
   const src = (config.images || {})[key];
   const cls = extraClass ? ` ${extraClass}` : '';
+  const load = eager
+    ? 'loading="eager" fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
   return src
-    ? `<div class="frame${cls}"><img class="photo" src="${esc(src)}" alt="${esc(label)}" loading="lazy"></div>`
+    ? `<div class="frame${cls}"><img class="photo" src="${esc(src)}" alt="${esc(label)}" ${load}></div>`
     : `<div class="ph${cls}">[ ${esc(label)} ]</div>`;
 }
 
@@ -301,7 +322,7 @@ const DEFAULT_CONTENT = {
       {
         "title": "When to book your DJ",
         "blurb": "Nine to twelve months for a Saturday in peak season. Why the timing works that way, and what to do if you are already later.",
-        "href": "/post/when-to-book-a-wedding-dj-in-idaho--timing-guide"
+        "href": "/post/when-to-book-wedding-dj-treasure-valley"
       },
       {
         "title": "What a wedding DJ costs in Boise",
@@ -487,7 +508,7 @@ const DEFAULT_PRICING = {
         "Everything in The Full Day",
         "Enhanced lighting / uplighting",
         "Karaoke hour",
-        "Guest song-request portal",
+        "Guest song requests from their phones",
         "Extended coverage",
         "Premium send-off music",
         "Full Custom LED Visual Experience"
@@ -589,7 +610,7 @@ class DkdjsHome extends HTMLElement {
 
       <section class="hero">
         <div class="hero-bg">
-          ${media(cfg, 'heroDesktop', 'HERO PHOTO — 2400×1350, PACKED DANCE FLOOR')}
+          ${media(cfg, 'heroDesktop', 'HERO PHOTO — 1920×1088, PACKED DANCE FLOOR', '', true)}
           <div class="hero-scrim"></div>
         </div>
         <div class="hero-inner wrap">

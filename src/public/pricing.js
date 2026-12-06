@@ -139,7 +139,7 @@ export const PACKAGES = [
       'Everything in The Full Day',
       'Enhanced lighting / uplighting',
       'Karaoke hour',
-      'Guest song-request portal',
+      'Guest song requests from their phones',
       'Extended coverage',
       'Premium send-off music',
       { text: 'Full Custom LED Visual Experience', requires: 'ledBooth' }
