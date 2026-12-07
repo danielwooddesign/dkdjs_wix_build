@@ -815,7 +815,15 @@ export const ABOUT = {
             + 'system and lighting, to give the dancers a more energetic room to work with.',
           'It worked. Friday nights became something we looked forward to, and helping build a room '
             + 'where people could dance, socialize and have a great time made us realize how much we '
-            + 'enjoyed the entertainment side of an event.'
+            + 'enjoyed the entertainment side of an event.',
+          /* Added 7 Dec. Every sentence above this one is past tense, which left a
+             reader thinking the Eagles was how we started rather than what we do
+             this Friday. The residency is the strongest thing on this page and the
+             only credential anyone can walk in and check, so it belongs in the
+             present tense with the invitation attached. */
+          'We still DJ that Friday night. It has been our residency for months now: same room, '
+            + 'same night, the same crowd coming back for it. If you would like to see how we work '
+            + 'before deciding anything, that is where to find us. Friday is free to get in.'
         ]
       },
       {

@@ -588,7 +588,8 @@ const DEFAULT_ABOUT = {
       "paras": [
         "Our path toward becoming DJs happened naturally. Through line dancing we became friends with the people behind the Friday night line dancing at the Nampa Eagles in Nampa, Idaho.",
         "We started by simply wanting to help. Daniel began assisting with the sound and saw opportunities to make Friday nights better. We contributed speakers, an upgraded sound system and lighting, to give the dancers a more energetic room to work with.",
-        "It worked. Friday nights became something we looked forward to, and helping build a room where people could dance, socialize and have a great time made us realize how much we enjoyed the entertainment side of an event."
+        "It worked. Friday nights became something we looked forward to, and helping build a room where people could dance, socialize and have a great time made us realize how much we enjoyed the entertainment side of an event.",
+        "We still DJ that Friday night. It has been our residency for months now: same room, same night, the same crowd coming back for it. If you would like to see how we work before deciding anything, that is where to find us. Friday is free to get in."
       ]
     },
     {
