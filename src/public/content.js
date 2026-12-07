@@ -396,6 +396,12 @@ export const SERVICES = {
       { q: 'Can we give you a do-not-play list?',
         a: 'Please do. The music questionnaire that comes with your package has space for '
          + 'both lists, and we hold to them.' },
+      { q: 'Can our guests request songs?',
+        a: 'Only if you want them to. Guests scan a code on the tables and send a '
+         + 'request from their phone — no app to download, no account to make. '
+         + 'Nothing plays until we approve it, and we can limit requests to music '
+         + 'you have already agreed, so your do-not-play list still holds. If you '
+         + 'would rather nobody could request anything, we switch it off.' },
       { q: 'How far do you travel?',
         a: 'We cover Boise, Eagle, Meridian, Nampa, Caldwell, Kuna, Star and Garden City. '
          + 'Further out, ask — we travel for the right event.' }
@@ -452,7 +458,10 @@ export const SERVICES = {
         a: 'Yes, with access to power and a plan for weather. Tell us the venue and we will '
          + 'tell you what it needs.' },
       { q: 'Do you take requests on the night?',
-        a: 'Yes. With two of us, one can handle requests without the music stopping.' },
+        a: 'Yes, and your guests can send them from their own phones — scan a code, '
+         + 'pick a song, done. No app and no account for them. Nothing plays until we '
+         + 'say so, and with two of us one can handle requests without the music '
+         + 'stopping.' },
       { q: 'Can you keep it background-level?',
         a: 'Absolutely. Volume that lets people talk is a skill, and it is a request we get '
          + 'more often than the opposite.' }
@@ -684,10 +693,15 @@ export const SERVICES = {
         + 'same floors our clients run. That is not a sales line. It decides which '
         + 'version of a song goes on, when a lesson should run, and when a floor is '
         + 'working and should be left alone.',
-      'Every Friday we DJ the line dancing night at the Nampa Eagles Lodge — same '
-        + 'night, same room, a crowd that comes back for it. Our first karaoke '
-        + 'booking came from one of the owners of Dirt Road Dancing. Friday is free '
-        + 'to get in; come and watch an hour before you decide anything.'
+      /* No second credential here on purpose. The Dirt Road Dancing line that
+         used to sit in this paragraph was wrong: the referral came from Kelly
+         rather than Troy, and it was a room booking at The Farm, not a karaoke
+         booking. The only karaoke actually played so far was an unpaid favour.
+         The Eagles residency is real and carries this paragraph by itself. */
+      'We hold the residency at the Nampa Eagles Lodge and have done for months — '
+        + 'every Friday, the line dancing night. Same room, same night, a crowd '
+        + 'that comes back for it. Friday is free to get in; come and watch an '
+        + 'hour before you decide anything.'
     ],
     stepsEyebrow: 'What we do for venues and organisers',
     stepsH2: 'The work.',
@@ -708,7 +722,11 @@ export const SERVICES = {
         copy: 'The same night every week so regulars learn it. A residency is a '
             + 'habit being built, not a booking.' },
       { title: 'Your promos on our screen',
-        copy: 'Our LED booth can run your specials and upcoming events between songs.' }
+        copy: 'Our LED booth can run your specials and upcoming events between songs.' },
+      { title: 'Requests from the floor',
+        copy: 'Your customers request songs from their phones, or from a tablet left '
+            + 'on the bar. The live list can go up on your screens, and it carries '
+            + 'your branding rather than ours.' }
     ],
     faqEyebrow: 'What venues and organisers ask',
     faqH2: 'Straight answers.',
@@ -729,6 +747,12 @@ export const SERVICES = {
       { q: 'How loud is it?',
         a: 'As loud as your room and your neighbours allow. We set levels for the '
          + 'space, and we can run it low through service and bring it up later.' },
+      { q: 'What are you running it on?',
+        a: 'Karaoke runs on Singa Pro — a maintained catalogue from established '
+         + 'karaoke publishers, and it works whether or not your wifi does. Song '
+         + 'requests run on Rekwest Enterprise, white-labelled to your venue. Both '
+         + 'licences are ours, so there is nothing for you to buy, install or '
+         + 'administer.' },
       { q: 'What does it cost?',
         a: 'Quoted per venue. The night, the hours and the size of the room all '
          + 'move the number, so tell us those and we will give you one.' }

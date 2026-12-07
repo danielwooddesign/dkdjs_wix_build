@@ -108,6 +108,12 @@ if ($tracked.Count -gt 0) {
     Write-Host '-Force given. Starting anyway. These changes are going to go.' -ForegroundColor Magenta
     Write-Host ''
 }
+elseif ($untracked.Count -gt 0) {
+    # "clean" would contradict the list printed just above. It is accurate
+    # about tracked files, but a safety tool should not make you re-read it.
+    Write-Host ''
+    Write-Host 'No tracked changes at risk. The untracked file(s) above are safe.' -ForegroundColor Green
+}
 else {
     Write-Host 'Working tree clean. Nothing to lose.' -ForegroundColor Green
 }

@@ -93,6 +93,7 @@ export const PACKAGES = [
       'Wireless microphone',
       'Planning consultation',
       'Music questionnaire',
+      'Guest song requests from their phones',
       'Backup equipment'
     ],
     /** Offered as a paid extra on this tier, not included. */
@@ -139,7 +140,6 @@ export const PACKAGES = [
       'Everything in The Full Day',
       'Enhanced lighting / uplighting',
       'Karaoke hour',
-      'Guest song requests from their phones',
       'Extended coverage',
       'Premium send-off music',
       { text: 'Full Custom LED Visual Experience', requires: 'ledBooth' }

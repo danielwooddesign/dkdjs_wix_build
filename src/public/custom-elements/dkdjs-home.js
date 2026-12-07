@@ -478,6 +478,7 @@ const DEFAULT_PRICING = {
         "Wireless microphone",
         "Planning consultation",
         "Music questionnaire",
+        "Guest song requests from their phones",
         "Backup equipment"
       ]
     },
@@ -508,7 +509,6 @@ const DEFAULT_PRICING = {
         "Everything in The Full Day",
         "Enhanced lighting / uplighting",
         "Karaoke hour",
-        "Guest song requests from their phones",
         "Extended coverage",
         "Premium send-off music",
         "Full Custom LED Visual Experience"
