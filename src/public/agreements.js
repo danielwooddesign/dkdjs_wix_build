@@ -101,7 +101,17 @@ export const KINDS = {
 };
 
 /**
- * Tidy a list that came from a CMS Tags field or a textarea.
+ * Tidy a list that came from a CMS Tags field, a Text field or a textarea.
+ *
+ * A string is split on newlines OR on a pipe. The pipe is there because a
+ * Wix Tags field silently eats commas — it treats them as tag delimiters, so
+ * "The booth, your logo, included free" becomes three separate promises in a
+ * signed contract. That happened once, on 15 Dec 2026, on Sydnie McElroy's
+ * agreement: one line became three fragments and the cold sparks vanished
+ * entirely. The fix is to store these in a Text field instead, but a Text
+ * field in the CMS grid will not always accept a newline, so a pipe gives a
+ * single-line way to separate items that does not collide with ordinary
+ * contract prose the way a comma does.
  *
  * Capped at 20 lines of 200 characters. Not arbitrary: every line here is a
  * commitment printed into a contract, and an unbounded list pasted out of an
@@ -109,7 +119,9 @@ export const KINDS = {
  * something DKDJS promised.
  */
 function cleanList(value) {
-  const raw = Array.isArray(value) ? value : String(value || '').split('\n');
+  const raw = Array.isArray(value)
+    ? value
+    : String(value || '').split(/\r?\n|\s*\|\s*/);
 
   return raw
     .map((line) => String(line).replace(/\s+/g, ' ').trim())

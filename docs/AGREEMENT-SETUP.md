@@ -86,8 +86,28 @@ offers the choice — the snapshot runs to a couple of thousand characters.
 | `agreementId` | Text | |
 | `arrivalTime` | Text | When you arrive to set up |
 | `setting` | Text | Indoors / Outdoors / Both |
-| `agreedItems` | Tags | **Prints into the contract as promises** |
-| `clientProvides` | Tags | Prints as things you are not bringing |
+| `agreedItems` | **Text** | **Prints into the contract as promises.** One per line, or separated by a pipe `\|`. **Not Tags** — see the warning below |
+| `clientProvides` | **Text** | Prints as things you are not bringing. Same format |
+
+> **Do not use a Tags field for `agreedItems` or `clientProvides`.**
+>
+> A Wix Tags field treats a comma as a tag delimiter and consumes it before
+> the value ever reaches your data. On 15 Dec 2026, on Sydnie McElroy's
+> agreement, the single line
+>
+> > *The curved LED video booth, showing your names, your wedding logo and
+> > your photos on the screen. Included at no additional charge.*
+>
+> was stored as three separate promises — "The curved LED video booth",
+> "showing your names", "your wedding logo and your photos on the screen.
+> Included at no additional charge." — and the cold sparks line was lost
+> altogether. It failed silently: the contract rendered and looked complete.
+>
+> These two fields are the only place in the system where a free-text
+> promise is printed into a signed contract, so a silent mangling here is
+> the worst kind. Use a **Text** field and put one item per line. If the CMS
+> grid will not take a newline, separate items with a pipe instead —
+> `cleanList` splits on either.
 | `eventType` | Text | Decides which agreement they get |
 | `venue` | Text | |
 | `city` | Text | |
