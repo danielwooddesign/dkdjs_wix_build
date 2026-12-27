@@ -36,9 +36,9 @@ const CONFIG = {
     events:      'https://static.wixstatic.com/media/fb34fd_8bd8cfce9e60459881007cc8c242425d~mv2.jpg',   // 1200x900 — birthday, 120 KB, was 505
     karaoke:     'https://static.wixstatic.com/media/fb34fd_1acaf356cdde4dca810365cd0f16b818~mv2.jpg',   // 1200x900 — 99 KB, was 1109
     'line-dancing': 'https://static.wixstatic.com/media/fb34fd_50dccf37a127469db01f1939f09ef657~mv2.jpg', // 1200x900 — 116 KB, was 416
-    /* STILL THE ORIGINAL. 2400x1350, 397 KB — the only home image not yet
-   reduced. A 1600x900 at ~200 KB would halve it. */
-    booth:       'https://static.wixstatic.com/media/fb34fd_d5e3102786474aaea0aff602b5cdbf43~mv2.jpg',
+    /* 1672x941 (16:9), optimized JPG, replaced 27 Dec 2026.
+       Previous: fb34fd_d5e3102786474aaea0aff602b5cdbf43 (2400x1350, 397 KB). */
+    booth:       'https://static.wixstatic.com/media/fb34fd_e28b60dbd3c2448488b75ecd2a36dd71~mv2.jpg',
     // Spare, not placed: fb34fd_1a51697befa64989b95e679165ab0538 (lounge, 1536x1024)
     gallery1: '', gallery2: '', gallery3: '',
     gallery4: '', gallery5: '', gallery6: ''   // 1600x1200 each
