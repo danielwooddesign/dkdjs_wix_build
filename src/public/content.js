@@ -17,7 +17,7 @@
  * Business facts. Anything blank is unknown and must NOT be invented —
  * schema.org markup with made-up contact details is worse than none.
  */
-import { getPackage, visibleIncludes, formatMoney, packagesFor, sellableAddons, priceLabel } from 'public/pricing';
+import { getPackage, getAddon, visibleIncludes, formatMoney, packagesFor, sellableAddons, priceLabel } from 'public/pricing';
 
 export const SITE = {
   name: 'DKDJS — Daniel & Kathy DJs',
@@ -919,14 +919,21 @@ export function aboutSeoMarkup() {
  * either one, change it in dkdjs-page.js packages() too \u2014 a mismatch between
  * the visible heading and the markup is exactly the cloaking this file avoids.
  */
+const LED_BOOTH_ADDON = getAddon('led-booth');
+
 export const PACKAGES_PAGE = {
   h1: 'Here\u2019s what it costs.',
   intro: 'Every package includes both of us, all the gear, setup and teardown, backup '
        + 'equipment, and a planning call. No surprise line items on the invoice.',
-  boothH2: 'The booth is part of the package.',
+  /* Corrected 2026-12-27. This said the booth "comes with The Full Day and The
+     Whole Night" for six weeks after it left The Full Day on 2026-11-18. The
+     add-on price is read from public/pricing so it cannot drift again. */
+  boothH2: 'Make the booth part of your night.',
   boothBody: 'Names, monograms, photos, event colors, logos, drink specials, themed animations '
            + '\u2014 the curved LED video booth displays custom content through your whole event. '
-           + 'It comes with The Full Day and The Whole Night, and can be added to any other package.',
+           + 'It\u2019s included in The Whole Night, and can be added to any other package'
+           + (LED_BOOTH_ADDON && LED_BOOTH_ADDON.price ? ` for ${formatMoney(LED_BOOTH_ADDON.price)}` : '')
+           + '.',
   extrasH2: 'Not a wedding?',
   addonsH2: 'Add anything',
   ctaH2: 'Still deciding? Check the date anyway.'

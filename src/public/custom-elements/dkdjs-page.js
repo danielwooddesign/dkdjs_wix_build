@@ -771,6 +771,7 @@ const DEFAULT_PRICING = {
         "Wireless microphone",
         "Planning consultation",
         "Music questionnaire",
+        "Guest song requests from their phones",
         "Backup equipment"
       ]
     },
@@ -787,9 +788,7 @@ const DEFAULT_PRICING = {
         "Officiant microphone",
         "Cocktail-hour music",
         "Two wireless microphones",
-        "Timeline coordination",
-        "Curved LED Video DJ Booth",
-        "Basic personalized visuals"
+        "Timeline coordination"
       ]
     },
     {
@@ -803,7 +802,6 @@ const DEFAULT_PRICING = {
         "Everything in The Full Day",
         "Enhanced lighting / uplighting",
         "Karaoke hour",
-        "Guest song-request portal",
         "Extended coverage",
         "Premium send-off music",
         "Full Custom LED Visual Experience"
@@ -871,7 +869,7 @@ const DEFAULT_PRICING = {
     {
       "name": "Curved LED Video Booth",
       "price": "$349",
-      "note": "Included in The Full Day and above"
+      "note": "Included in The Whole Night and above"
     },
     {
       "name": "Custom Animated Visual Package",
@@ -892,10 +890,32 @@ const DEFAULT_PRICING = {
       "name": "Restaurant promotional content updates",
       "price": "Starting at $150/month",
       "note": ""
+    },
+    {
+      "name": "One Love Story, Two Sounds",
+      "price": "$199",
+      "note": ""
     }
   ],
-  "terms": [],
-  "draft": true
+  "terms": [
+    {
+      "title": "$200 holds any date",
+      "copy": "A retainer takes your date off the calendar. It comes off your total — it isn't a fee."
+    },
+    {
+      "title": "Balance due 14 days out",
+      "copy": "Pay online, or split it across two payments. Your call."
+    },
+    {
+      "title": "Setup time is on us",
+      "copy": "Load-in, sound check and teardown are never counted in your hours."
+    }
+  ],
+  "booth": {
+    "h2": "Make the booth part of your night.",
+    "body": "Names, monograms, photos, event colors, logos, drink specials, themed animations — the curved LED video booth displays custom content through your whole event. It’s included in The Whole Night, and can be added to any other package for $349."
+  },
+  "draft": false
 };
 /* === END GENERATED DEFAULTS === */
 
@@ -3164,6 +3184,7 @@ class DkdjsPage extends HTMLElement {
   packages() {
     const p = this._pricing;
     const cfg = this._config;
+    const booth = p.booth || DEFAULT_PRICING.booth || {};
 
     return `
       <section class="page-head">
@@ -3224,11 +3245,8 @@ class DkdjsPage extends HTMLElement {
       <section class="booth">
         <div class="wrap">
           <div class="eyebrow pink"><i></i>DKDJS visual experience</div>
-          <h2 class="disp sec">The booth is part of the package.</h2>
-          <p style="margin-top:16px;max-width:62ch">Names, monograms, photos, event colors, logos,
-            drink specials, themed animations \u2014 the curved LED video booth displays custom content
-            through your whole event. It comes with The Full Day and The Whole Night, and can be added
-            to any other package.</p>
+          <h2 class="disp sec">${esc(booth.h2 || '')}</h2>
+          <p style="margin-top:16px;max-width:62ch">${esc(booth.body || '')}</p>
           <div style="margin-top:28px">${media(cfg, 'booth', 'LED VIDEO BOOTH \u2014 2400\u00d71350', 'wide')}</div>
         </div>
       </section>

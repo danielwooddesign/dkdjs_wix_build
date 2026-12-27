@@ -15,6 +15,7 @@ import wixLocation from 'wix-location';
 import wixSeoFrontend from 'wix-seo-frontend';
 import {
   SITE,
+  PACKAGES_PAGE,
   packagesSeoMarkup,
   packagesOfferSchema,
   localBusinessSchema
@@ -132,5 +133,9 @@ function build() {
     copy: 'Load-in, sound check and teardown are never counted in your hours.'
   });
 
-  return { tiers, extras, addons, terms, draft: DRAFT_RATES };
+  // The booth paragraph comes from public/content, the same strings the SEO
+  // markup uses, so the visible copy and the crawlable copy cannot disagree.
+  const booth = { h2: PACKAGES_PAGE.boothH2, body: PACKAGES_PAGE.boothBody };
+
+  return { tiers, extras, addons, terms, booth, draft: DRAFT_RATES };
 }
